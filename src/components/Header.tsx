@@ -14,6 +14,7 @@ const ease = [0.32, 0.72, 0, 1] as const;
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -42,12 +43,21 @@ export default function Header() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-1 lg:flex" onPointerLeave={() => setHovered(null)}>
           {links.map((l) => (
-            <li key={l.href}>
+            <li key={l.href} className="relative">
+              {hovered === l.href && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 rounded-full bg-white/60 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_6px_16px_-8px_rgb(0_94_110/0.35)] dark:bg-white/10"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                />
+              )}
               <a
                 href={l.href}
-                className="rounded-full px-4 py-2 text-[15px] text-ink-soft transition-colors duration-500 ease-fluid hover:bg-white/50 hover:text-ink dark:hover:bg-white/10"
+                onPointerEnter={() => setHovered(l.href)}
+                onFocus={() => setHovered(l.href)}
+                className="relative block rounded-full px-4 py-2 text-[15px] text-ink-soft transition-colors duration-500 ease-fluid hover:text-ink"
               >
                 {l.label}
               </a>
