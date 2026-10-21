@@ -38,7 +38,7 @@ export default function Header() {
           <span className="bubble relative! grid size-10 place-items-center">
             <Tooth size={20} weight="fill" className="relative z-10 text-accent" />
           </span>
-          <span className="text-[15px] leading-tight tracking-tight text-ink">
+          <span className="font-display text-[15px] leading-tight tracking-tight text-ink [font-stretch:112%]">
             <span className="font-semibold">Oral Wellness</span> <span className="font-light">Clinic</span>
           </span>
         </a>
@@ -49,7 +49,7 @@ export default function Header() {
               {hovered === l.href && (
                 <motion.span
                   layoutId="nav-pill"
-                  className="absolute inset-0 rounded-full bg-white/60 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_6px_16px_-8px_rgb(0_94_110/0.35)] dark:bg-white/10"
+                  className="absolute inset-0 rounded-full bg-white/60 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_6px_16px_-8px_rgb(16_78_64/0.3)] dark:bg-white/10"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}

@@ -104,12 +104,12 @@ export default function Hero() {
           <motion.h1
             {...show(1)}
             transition={{ duration: 1.1, ease, delay: 0.12 }}
-            className="pb-1 text-[clamp(2.6rem,7vw,5.75rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink"
+            className="pb-1 font-display text-[clamp(2.2rem,5.6vw,4.75rem)] leading-[1.05] font-extrabold tracking-[-0.02em] text-ink [font-stretch:125%]"
           >
             Sugar bugs,
             <br />
             meet the{" "}
-            <em className="inline-block pb-1 leading-[1.1] font-medium text-accent">squad.</em>
+            <span className="rounded-[0.18em] bg-lemon px-[0.12em] text-[#10302b]">squad.</span>
           </motion.h1>
 
           <motion.p {...show(2)} className="mt-6 max-w-[34ch] text-lg leading-relaxed text-ink-soft md:text-xl">
@@ -119,10 +119,10 @@ export default function Hero() {
           <motion.div {...show(3)} className="mt-10">
             <MagneticLink
               href="#playbook"
-              className="group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-ink py-2.5 pl-7 pr-2.5 text-base font-medium text-[var(--sky-low)] shadow-[0_18px_40px_-16px_rgb(0_94_110/0.55)] md:text-lg"
+              className="group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-ink py-2.5 pl-7 pr-2.5 text-base font-medium text-[var(--sky-low)] shadow-[0_18px_40px_-16px_rgb(16_78_64/0.5)] md:text-lg"
             >
               Explore the playbook
-              <span className="grid size-10 place-items-center rounded-full bg-aqua text-ink transition-transform duration-500 ease-fluid group-hover:translate-x-1 group-hover:scale-105">
+              <span className="grid size-10 place-items-center rounded-full bg-lemon text-[#10302b] transition-transform duration-500 ease-fluid group-hover:translate-x-1 group-hover:scale-105">
                 <ArrowRight size={18} weight="bold" />
               </span>
             </MagneticLink>
