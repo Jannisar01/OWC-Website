@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
 
-  --color-aqua: #00afc1;
-  --color-mint: #20d8c6;
-  --color-sky: #7ddbee;
-  --color-ribbon: #70b6ee;
-  --color-seafoam: #b0f4e1;
-  --color-pearl: #d9f1f7;
+  /* Lemon mint: mint base, lemon for the one thing to look at, berry only for sugar bugs. */
+  --color-mint: #2bc79a;
+  --color-mint-wash: #e8fbf4;
+  --color-lemon: #ffe14d;
+  --color-berry: #c2305e;
 
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
@@ -18,36 +18,36 @@
 
 /* The palette is fixed; these tokens are what flips between light and dark. */
 :root {
-  --ink: #07313a;
-  --ink-soft: #3a636c;
-  --accent: #00808f;
-  --sky-top: #c2e9f2;
-  --sky-mid: #d9f2f7;
-  --sky-low: #f3fbfc;
+  --ink: #10302b;
+  --ink-soft: #3d5b55;
+  --accent: #11795d;
+  --sky-top: #d2f4e7;
+  --sky-mid: #e8fbf4;
+  --sky-low: #f4fdf9;
   --fog: 255 255 255;
   --fog-strength: 1;
-  --veil: 246 252 253;
+  --veil: 244 253 249;
   --glass-bg: 255 255 255;
   --glass-alpha: 0.42;
   --glass-edge: 255 255 255;
-  --glass-shadow: 0 94 110;
+  --glass-shadow: 16 78 64;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #e4f8fa;
-    --ink-soft: #a7cbd2;
-    --accent: #5fe3d6;
-    --sky-top: #041f27;
-    --sky-mid: #07303a;
-    --sky-low: #0b3c47;
-    --fog: 214 244 248;
+    --ink: #e6fbf3;
+    --ink-soft: #a8cfc3;
+    --accent: #5fe3b8;
+    --sky-top: #05211b;
+    --sky-mid: #0a2e27;
+    --sky-low: #0f3a31;
+    --fog: 214 248 236;
     --fog-strength: 0.32;
-    --veil: 6 40 49;
-    --glass-bg: 8 52 62;
+    --veil: 8 42 35;
+    --glass-bg: 10 54 45;
     --glass-alpha: 0.45;
-    --glass-edge: 180 236 244;
+    --glass-edge: 180 244 220;
     --glass-shadow: 0 10 14;
     color-scheme: dark;
   }
@@ -115,16 +115,16 @@ body {
 /* The clear sky the fog drifts across. */
 .hero-sky {
   background:
-    radial-gradient(60% 50% at 85% 10%, rgb(125 219 238 / 0.35), transparent 70%),
-    radial-gradient(50% 45% at 5% 95%, rgb(176 244 225 / 0.4), transparent 70%),
+    radial-gradient(60% 50% at 85% 10%, rgb(43 199 154 / 0.22), transparent 70%),
+    radial-gradient(50% 45% at 5% 95%, rgb(255 225 77 / 0.18), transparent 70%),
     linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-low) 100%);
 }
 
 @media (prefers-color-scheme: dark) {
   .hero-sky {
     background:
-      radial-gradient(60% 50% at 85% 10%, rgb(0 175 193 / 0.22), transparent 70%),
-      radial-gradient(50% 45% at 5% 95%, rgb(32 216 198 / 0.14), transparent 70%),
+      radial-gradient(60% 50% at 85% 10%, rgb(43 199 154 / 0.18), transparent 70%),
+      radial-gradient(50% 45% at 5% 95%, rgb(255 225 77 / 0.06), transparent 70%),
       linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-low) 100%);
   }
 }
