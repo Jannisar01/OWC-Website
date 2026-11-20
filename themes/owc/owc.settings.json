@@ -1,0 +1,34 @@
+{
+  "name": "owc",
+  "like": "neutral",
+  "mode": "both",
+  "settings": [
+    {
+      "thing": "accent",
+      "value": "#0f6b85",
+      "source": "dial"
+    },
+    {
+      "thing": "font",
+      "value": "geist",
+      "source": "dial"
+    },
+    {
+      "thing": "corners",
+      "value": "round",
+      "source": "dial"
+    },
+    {
+      "thing": "--font-family-body",
+      "value": "\"Geist Variable\", system-ui, sans-serif",
+      "source": "token"
+    },
+    {
+      "thing": "--font-family-heading",
+      "value": "\"Geist Variable\", system-ui, sans-serif",
+      "source": "token"
+    }
+  ],
+  "lifted": [],
+  "palette": "d37d5059b422b691b6c1ea48671beaf2a30db058b69d9f167e11990976b54d38"
+}

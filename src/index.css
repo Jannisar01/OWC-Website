@@ -1,33 +1,42 @@
-@import "tailwindcss";
+/* Astryx owns layout, type, color and spacing through the owc theme (src/themes/owc).
+   This file holds only what Astryx has no component for: the landing-page-design scroll motion. */
 
-/* Clean and clinical: white base, soft clinic teal-blue, one warm accent (used only for small tags). */
+/* Tailwind without its global reset, kept only for the dormant #/classic page. */
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --color-ink: #10293a;
   --color-ink-soft: #4a6273;
-  --color-blue: #0f6b85; /* 5.9:1 on white */
+  --color-blue: #0f6b85;
   --color-sky: #edf6f8;
   --color-line: #d5e6eb;
-  --color-field: #6a8794; /* input borders, 3:1 on white */
   --color-warm: #fde3d3;
-  --color-alert: #a3243b;
 }
 
-html {
-  background: #fff;
-  color-scheme: light;
-  -webkit-font-smoothing: antialiased;
+/* Scroll reveal: rise 32px and fade in once, on the skill's base curve. */
+.reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+}
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
 }
 
-body {
-  margin: 0;
-  font-family: var(--font-sans);
-  color: var(--color-ink);
-  background: #fff;
+/* Tagline reveal: each word goes from muted to full as it crosses the trigger line. */
+.tagline span[data-on] {
+  opacity: 0.3;
+  transition: opacity 500ms var(--ease-out);
+}
+.tagline span[data-on="true"] {
+  opacity: 1;
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-blue);
-  outline-offset: 2px;
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none; }
+  .tagline span[data-on] { opacity: 1; transition: none; }
 }
