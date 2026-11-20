@@ -1,146 +1,69 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowClockwise, ArrowRight, Pause, Play } from "@phosphor-icons/react";
-import FoamTrail from "./FoamTrail";
-import MagneticLink from "./MagneticLink";
-
-const ease = [0.32, 0.72, 0, 1] as const;
-
-// Timeline of public/video/hero.mp4 (9.5s). The foam blast from the source (4.9s to 5.8s)
-// was re-encoded at 0.35x, so it runs from 4.9s to about 7.5s. The copy lands inside it.
-const beats = { headline: 0.4, body: 4.9, cta: 5.6 };
-// If the video is slow to load or can't play, never hold the copy back longer than this.
-const fallbackMs = 6500;
-
-type Stage = 0 | 1 | 2 | 3;
-type Playback = "playing" | "paused" | "ended";
+import { ArrowRight } from "@phosphor-icons/react";
+import { MASCOT_NAME } from "../config";
+import { DraftTag, topics } from "./Learn";
 
 export default function Hero() {
-  const reduce = useReducedMotion();
-  const video = useRef<HTMLVideoElement>(null);
-  const [stage, setStage] = useState<Stage>(reduce ? 3 : 0);
-  const [playback, setPlayback] = useState<Playback>("playing");
-
-  useEffect(() => {
-    if (reduce) {
-      setStage(3);
-      return;
-    }
-    const v = video.current;
-    const reveal = (s: Stage) => setStage((cur) => (s > cur ? s : cur));
-    const onTime = () => {
-      if (!v) return;
-      const t = v.currentTime;
-      if (t >= beats.cta) reveal(3);
-      else if (t >= beats.body) reveal(2);
-      else if (t >= beats.headline) reveal(1);
-    };
-    v?.addEventListener("timeupdate", onTime);
-    const headline = window.setTimeout(() => reveal(1), 900);
-    const all = window.setTimeout(() => reveal(3), fallbackMs);
-    return () => {
-      v?.removeEventListener("timeupdate", onTime);
-      window.clearTimeout(headline);
-      window.clearTimeout(all);
-    };
-  }, [reduce]);
-
-  const toggle = () => {
-    const v = video.current;
-    if (!v) return;
-    if (playback === "playing") {
-      v.pause();
-      setPlayback("paused");
-    } else {
-      if (playback === "ended") v.currentTime = 0;
-      void v.play();
-      setPlayback("playing");
-    }
-  };
-
-  const show = (at: Stage) => ({
-    initial: reduce ? false : { y: 28, opacity: 0, filter: "blur(10px)" },
-    animate: stage >= at ? { y: 0, opacity: 1, filter: "blur(0px)" } : undefined,
-    transition: { duration: 1.1, ease },
-  });
-
   return (
-    <section className="hero-sky relative isolate flex min-h-[100dvh] items-center overflow-hidden">
-      {reduce ? (
-        <img src="/video/hero-poster.jpg" alt="" className="hero-media absolute inset-0 size-full object-cover" />
-      ) : (
-        <video
-          ref={video}
-          src="/video/hero.mp4"
-          poster="/video/hero-poster.jpg"
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden
-          onEnded={() => setPlayback("ended")}
-          className="hero-media absolute inset-0 size-full object-cover"
-        />
-      )}
-
-      <div aria-hidden className="hero-veil" />
-      <div aria-hidden className="fog-mask">
-        <div className="fog fog-c" />
-        <div className="fog fog-b" />
-        <div className="fog fog-a" />
-      </div>
-      <div aria-hidden className="fog-floor" />
-      <FoamTrail />
-
-      <div className="hero-copy relative mx-auto w-full max-w-6xl px-6 pt-24 pb-28 md:px-8 md:pb-24">
-        <div className="max-w-2xl">
-          <motion.p
-            {...show(1)}
-            className="glass relative mb-7 inline-flex rounded-full px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-accent"
-          >
-            The Sugar Bug Squad
-          </motion.p>
-
-          <motion.h1
-            {...show(1)}
-            transition={{ duration: 1.1, ease, delay: 0.12 }}
-            className="pb-1 font-display text-[clamp(2.2rem,5.6vw,4.75rem)] leading-[1.05] font-extrabold tracking-[-0.02em] text-ink [font-stretch:125%]"
-          >
-            Sugar bugs,
+    <>
+      <section className="mx-auto grid max-w-5xl items-center gap-8 px-5 pt-8 pb-12 md:grid-cols-[1.2fr_1fr] md:gap-12 md:py-20">
+        <div>
+          <h1 className="text-[clamp(1.9rem,3.6vw,2.75rem)] leading-[1.15] font-semibold tracking-tight text-ink">
+            Hate the dentist?
             <br />
-            meet the{" "}
-            <span className="rounded-[0.18em] bg-lemon px-[0.12em] text-[#10302b]">squad.</span>
-          </motion.h1>
-
-          <motion.p {...show(2)} className="mt-6 max-w-[34ch] text-lg leading-relaxed text-ink-soft md:text-xl">
-            That's you. Every brush, floss and rinse counts. Learn the moves that keep sugar bugs on the run.
-          </motion.p>
-
-          <motion.div {...show(3)} className="mt-10">
-            <MagneticLink
-              href="#playbook"
-              className="group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-ink py-2.5 pl-7 pr-2.5 text-base font-medium text-[var(--sky-low)] shadow-[0_18px_40px_-16px_rgb(16_78_64/0.5)] md:text-lg"
-            >
-              Explore the playbook
-              <span className="grid size-10 place-items-center rounded-full bg-lemon text-[#10302b] transition-transform duration-500 ease-fluid group-hover:translate-x-1 group-hover:scale-105">
-                <ArrowRight size={18} weight="bold" />
-              </span>
-            </MagneticLink>
-          </motion.div>
+            Here's how you avoid them.
+          </h1>
+          <p className="mt-5 text-lg font-medium text-ink">Want to save your children from the dentist? Do these things.</p>
+          <p className="mt-3 max-w-[44ch] text-lg leading-relaxed text-ink-soft">
+            Your oral health doesn't just help you. It helps the people around you too. A healthy smile is achievable, and you're part of a community working on it together.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#/learn" className="inline-flex min-h-12 items-center rounded-full bg-blue px-7 text-base font-medium text-white">
+              Learn the basics
+            </a>
+            <a href="#/volunteer" className="inline-flex min-h-12 items-center rounded-full border border-blue px-7 text-base font-medium text-blue">
+              Join the volunteers
+            </a>
+          </div>
         </div>
-      </div>
 
-      {!reduce && (
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={playback === "playing" ? "Pause video" : playback === "ended" ? "Watch again" : "Play video"}
-          className="glass absolute right-4 bottom-4 z-10 flex h-11 whitespace-nowrap items-center justify-center gap-2 rounded-full min-w-11 px-3 md:px-4 text-sm font-medium text-ink transition-transform duration-500 ease-fluid active:scale-[0.97] md:right-8 md:bottom-8"
-        >
-          {playback === "playing" ? <Pause size={16} weight="fill" /> : playback === "ended" ? <ArrowClockwise size={16} weight="bold" /> : <Play size={16} weight="fill" />}
-          <span className={playback === "ended" ? "" : "sr-only"}>Watch again</span>
-        </button>
-      )}
-    </section>
+        {/* Concept art generated in ChatGPT, not the final mascot. Swap img/mascot.webp when the client's art is ready. */}
+        <figure className="relative mx-auto w-full max-w-xs md:max-w-sm">
+          <img
+            src={`${import.meta.env.BASE_URL}img/mascot.webp`}
+            width={900}
+            height={900}
+            alt={`${MASCOT_NAME}, a smiling superhero tooth in a teal cape holding a toothbrush, while three small fuzzy sugar bugs creep up its side`}
+            className="aspect-square w-full rounded-[2rem] shadow-[0_24px_60px_-30px_rgb(15_107_133/0.45)]"
+          />
+          <figcaption className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-medium text-ink-soft">
+            Concept art · placeholder
+          </figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="habits-title" className="border-t border-line bg-sky">
+        <div className="mx-auto max-w-5xl px-5 py-12 md:py-16">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="habits-title" className="text-2xl font-semibold tracking-tight text-ink">
+              Four habits that keep you out of the chair
+            </h2>
+            <DraftTag />
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {topics.map((t) => (
+              <li key={t.title} className="rounded-2xl border border-line bg-white p-5">
+                <t.icon size={28} weight="duotone" className="text-blue" aria-hidden />
+                <h3 className="mt-3 font-semibold text-ink">{t.title}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{t.teaser}</p>
+              </li>
+            ))}
+          </ul>
+          <a href="#/learn" className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full py-2 font-medium text-blue underline-offset-4 hover:underline">
+            Read the four habits and try the 2-minute challenge
+            <ArrowRight size={18} weight="bold" aria-hidden />
+          </a>
+        </div>
+      </section>
+    </>
   );
 }
