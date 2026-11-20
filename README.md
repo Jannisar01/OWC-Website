@@ -2,7 +2,7 @@
 
 Oral Wellness v1: a small site with two jobs. Volunteers sign up for the in-school tooth-brushing programme, and visitors get short oral-health tips.
 
-Vite + React + Tailwind. No backend, no login. Pages are hash routes (`#/learn`, `#/volunteer`) so it runs on any static host.
+Vite + React on the [Astryx](https://www.npmjs.com/package/@astryxdesign/core) design system (pages start from Astryx templates; see AGENTS.md). The look lives in the `owc` theme in `themes/owc` and `src/themes/owc`; change it with `npx astryx experimental theme editor`, not by hand. No backend, no login. Pages are hash routes so it runs on any static host: `#/` home, `#/smiles` Green County Smiles, `#/schools` school registration, `#/volunteer` volunteer sign-up, `#/learn` tips. The first homepage is kept but unlinked at `#/classic`.
 
 ## Run it
 
@@ -23,14 +23,14 @@ All in [src/config.ts](src/config.ts):
 
 | Constant | What it is |
 |---|---|
-| `FORM_ENDPOINT` | Where volunteer sign-ups are POSTed. Create a form at formspree.io and paste its URL (`https://formspree.io/f/...`). Until this is set the form shows its error message instead of sending. |
+| `FORM_ENDPOINT` | Where both forms are POSTed as JSON, with a `form` field of `volunteer` or `school`. Create a form at formspree.io and paste its URL (`https://formspree.io/f/...`). Until this is set the forms show their error message instead of sending. |
 | `CONTACT_EMAIL` | The public contact address shown in the footer and on the Volunteer page. Not a personal one. |
 | `MASCOT_NAME` | Used in the thank-you message after sign-up. |
-| `SCHOOLS` | Options in the "Preferred location or school" dropdown. "No preference" is always added. |
+| `SCHOOLS`, `FRIDAYS` | School checkboxes and the February 2027 visit dates, taken from the Green County Smiles forms. |
 
 ## Before launch
 
-- Education copy in [src/components/Learn.tsx](src/components/Learn.tsx) is tagged "Draft · pending clinician review". Remove the tag once each card is signed off.
+- Education copy and program figures (Learn, Home and Smiles pages) are tagged "Draft". Remove each tag once it is signed off.
 - Check the mascot and sugar bug art for originality.
 - No real person's name, face or photo anywhere on the site.
 
