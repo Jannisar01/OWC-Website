@@ -6,10 +6,16 @@ Vite + React + Tailwind. No backend, no login. Pages are hash routes (`#/learn`,
 
 ## Run it
 
+Needs [Node.js](https://nodejs.org) 20.19+ or 22.12+ (check with `node -v`).
+
 ```
+git clone https://github.com/Jannisar01/OWC-Website.git
+cd OWC-Website
 npm install
 npm run dev
 ```
+
+Then open http://localhost:5180.
 
 ## Things to fill in
 
