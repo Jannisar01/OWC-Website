@@ -34,6 +34,17 @@ All in [src/config.ts](src/config.ts):
 - Check the mascot and sugar bug art for originality.
 - No real person's name, face or photo anywhere on the site.
 
+## Preview deploy (Cloudflare)
+
+A preview runs at https://owc.sanaullahjannisar.com, hidden from search engines by a noindex tag in index.html (remove it at launch). To update it after changes:
+
+```
+npm run build
+npx wrangler deploy
+```
+
+`wrangler.jsonc` holds the site name and the custom domain. You need to be signed in to the Cloudflare account that owns the domain (`npx wrangler login`).
+
 ## Deploy on GitHub Pages
 
 1. Repo Settings → Pages → Source: **GitHub Actions**. (Pages on a private repo needs a paid GitHub plan; otherwise make the repo public or use Netlify with build command `npm run build` and publish directory `dist`.)

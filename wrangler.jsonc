@@ -1,0 +1,7 @@
+// Cloudflare deploy for the static build. Run: npm run build && npx wrangler deploy
+{
+  "name": "owc",
+  "compatibility_date": "2026-11-19",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "owc.sanaullahjannisar.com", "custom_domain": true }]
+}
