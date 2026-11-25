@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AspectRatio } from "@astryxdesign/core/AspectRatio";
+import { Card } from "@astryxdesign/core/Card";
 import { Center } from "@astryxdesign/core/Center";
 import { Collapsible, CollapsibleGroup } from "@astryxdesign/core/Collapsible";
 import { Heading } from "@astryxdesign/core/Heading";
@@ -145,5 +147,35 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
         </Collapsible>
       ))}
     </CollapsibleGroup>
+  );
+}
+
+// A generated photo in three widths, AVIF first with WebP fallback, sized to avoid layout shift.
+// Every one carries a visible label: these are illustrative AI images, not photos of the program.
+export function Photo({ name, alt, ratio = 3 / 2, priority }: { name: string; alt: string; ratio?: number; priority?: boolean }) {
+  const set = (ext: string) => [640, 1024, 1600].map((w) => `/img/${name}-${w}.${ext} ${w}w`).join(", ");
+  const sizes = "(min-width: 1040px) 520px, 100vw";
+  return (
+    <VStack gap={2}>
+      <Card padding={0} width="100%">
+        <AspectRatio ratio={ratio} fit="cover">
+          <picture>
+            <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
+            <img
+              src={`/img/${name}-1024.webp`}
+              srcSet={set("webp")}
+              sizes={sizes}
+              width={1024}
+              height={Math.round(1024 / ratio)}
+              alt={alt}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
+              decoding="async"
+            />
+          </picture>
+        </AspectRatio>
+      </Card>
+      <Text type="supporting">AI generated illustration</Text>
+    </VStack>
   );
 }

@@ -20,8 +20,8 @@ export function NotFound() {
           We couldn't find that page. It may have moved, or the link may have a typo.
         </Text>
         <HStack gap={3} wrap="wrap" hAlign="center">
-          <Button label="Back to the homepage" variant="primary" href="#/" />
-          <Button label="See the Smiles program" href="#/smiles" />
+          <Button label="Back to the homepage" variant="primary" href="/" />
+          <Button label="See the Smiles program" href="/smiles" />
         </HStack>
       </VStack>
     </Band>

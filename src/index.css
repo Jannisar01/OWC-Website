@@ -58,3 +58,13 @@
   header, nav, [aria-label="Site footer"], button { display: none !important; }
   .reveal > *, .tagline span[data-on] { opacity: 1 !important; transform: none !important; }
 }
+
+/* Teaching diagrams (src/components/diagrams.tsx) are drawn at phone size; cap them so labels
+   stay a readable size on wide screens instead of scaling up with the column. */
+svg[role="img"][aria-labelledby] {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-inline: auto;
+}

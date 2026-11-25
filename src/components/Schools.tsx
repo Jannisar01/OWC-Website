@@ -12,6 +12,7 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { Check } from "@phosphor-icons/react";
 import { CONTACT_EMAIL, FRIDAYS } from "../config";
 import { FormSection, FormShell, PageIntro, useForm, type Form } from "./form";
+import { VisitTimeline } from "./diagrams";
 import { Band, Reveal } from "./ui";
 
 // Astryx contact-form template, filled with the Green County Smiles 2027 school intake form, v4 (from the notebook).
@@ -67,13 +68,16 @@ export default function Schools() {
       <PageIntro
         eyebrow="For principals, school nurses and educators"
         title="Bring Green County Smiles to your school"
-        lead="A free oral health program for your students. No cost to your school, no teacher prep, and every brush, timer and model provided. Four volunteers per room keep sink coaching safe."
+        lead="Free for your students. No cost, no teacher prep, and every brush, timer and model provided."
       />
       <Reveal gap={4}>
         <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
           <List title="What we provide" items={weProvide} />
           <List title="What your school provides" items={youProvide} />
         </Grid>
+        <Card>
+          <VisitTimeline />
+        </Card>
       </Reveal>
 
       <FormShell form={f} button="Register our school" thanks="Thank you. We have your school's details and will be in touch to confirm your Fridays.">

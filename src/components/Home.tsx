@@ -8,26 +8,28 @@ import { HStack, VStack } from "@astryxdesign/core/Layout";
 import { Link } from "@astryxdesign/core/Link";
 import { Text } from "@astryxdesign/core/Text";
 import { Token } from "@astryxdesign/core/Token";
-import { ArrowRight, BookOpen, Chalkboard, HandHeart, Heart, ShieldCheck, UsersThree } from "@phosphor-icons/react";
+import { ArrowRight } from "@phosphor-icons/react";
 import { MASCOT_NAME } from "../config";
-import { Band, DraftTag, Eyebrow, Reveal, SectionHead, TaglineReveal } from "./ui";
+import { CountyMap, VisitTimeline } from "./diagrams";
+import { Band, DraftTag, Eyebrow, Photo, Reveal, SectionHead, TaglineReveal } from "./ui";
 
-// Astryx centered-hero template, adapted to a split hero, then filled section by section
-// in the landing-page-design order: hero, problem, benefits, tagline, flagship, ways in, final CTA.
+// Visual first, few words (research: hero under 25 words, sections 40 to 60, page 300 to 500).
+// Order: hero, audience doors, numbers, how a visit works, where we visit, tagline, final CTA.
 
-const PRIMARY = { href: "#/smiles", label: "See the Smiles program" };
-export const img = (name: string) => `${import.meta.env.BASE_URL}img/${name}.webp`;
+const PRIMARY = { href: "/schools", label: "Book a free visit" };
+export const img = (name: string) => `/img/${name}.webp`;
 
-const pillars = [
-  { icon: ShieldCheck, title: "Prevention first", body: "Simple habits, learned early, keep kids out of the dentist's chair." },
-  { icon: Heart, title: "Free and welcoming", body: "No cost to schools or families, and no shame. Every smile can get healthier." },
-  { icon: UsersThree, title: "Community powered", body: "Local volunteers, teachers and families working on it together." },
+const doors = [
+  { photo: "toothbrush-cups-classroom-sink", alt: "Six children's toothbrushes in white and teal cups on a classroom sink counter", title: "Schools", body: "Free visits, no teacher prep.", href: "/schools", cta: "Book a visit" },
+  { photo: "hands-brushing-at-sink", alt: "Adult hands at a running sink, one holding a teal toothbrush with a pea sized dot of toothpaste", title: "Volunteers", body: "No dental experience needed.", href: "/volunteer", cta: "Volunteer" },
+  { photo: "free-dental-kit-flat-lay", alt: "A free dental kit seen from above: a teal toothbrush, a toothpaste tube, floss, a sand timer and a picture card", title: "Families", body: "Simple habits and a two minute timer.", href: "/learn", cta: "Get the tips" },
 ];
 
-const ways = [
-  { icon: Chalkboard, title: "Schools and teachers", body: "Book a free 20 minute visit or a four week Friday series. No prep on your side.", href: "#/schools", cta: "Register your school" },
-  { icon: HandHeart, title: "Volunteers", body: "No dental experience needed. Models, supplies and a one minute script are provided.", href: "#/volunteer", cta: "Join the volunteers" },
-  { icon: BookOpen, title: "Families", body: "Four small habits and a two minute brushing challenge to try at home tonight.", href: "#/learn", cta: "Learn the basics" },
+const numbers = [
+  ["20", "minutes per visit"],
+  ["8", "school communities"],
+  ["1", "brush kit per child"],
+  ["$0", "cost to schools"],
 ];
 
 function PrimaryCta() {
@@ -41,34 +43,19 @@ export default function Home() {
         <Grid columns={{ minWidth: 300, max: 2 }} gap={10} align="center">
           <VStack gap={6}>
             <VStack gap={3}>
-              <Eyebrow>Oral Wellness Clinic</Eyebrow>
+              <Eyebrow>Green County Smiles · Wisconsin</Eyebrow>
               <Heading level={1} type="display-1" textWrap="balance">
-                Healthy smiles start in the classroom.
+                Free brushing lessons that come to your school.
               </Heading>
               <Text type="large" weight="normal" color="secondary" textWrap="pretty">
-                We help Green County kids build brushing habits for life, with free, practical lessons in local schools and a kit for every child to take home.
+                Twenty minute classroom visits for young students, and a brush kit for every child.
               </Text>
             </VStack>
             <HStack>
               <PrimaryCta />
             </HStack>
-            <HStack gap={4} wrap="wrap">
-              <Text type="supporting">
-                <Text type="inherit" weight="semibold" color="primary">
-                  8
-                </Text>{" "}
-                Green County school communities so far
-              </Text>
-              <Text type="supporting">
-                <Text type="inherit" weight="semibold" color="primary">
-                  $0
-                </Text>{" "}
-                cost to schools
-              </Text>
-            </HStack>
           </VStack>
-          {/* Editorial collage (builder-ui-design direction E): the art breaks out of a muted teal block,
-              with tiny letter spaced side text. Concept art generated in ChatGPT, not the final mascot. */}
+          {/* Editorial collage (builder-ui-design direction E). Concept mascot, not final art. */}
           <HStack gap={3} vAlign="stretch">
             <VStack className="side-label" justify="end">
               <Text type="label" color="secondary">
@@ -83,7 +70,13 @@ export default function Home() {
                 <VStack className="relative">
                   <Card padding={0} elevation="med" width="100%">
                     <AspectRatio ratio={1} fit="cover">
-                      <img src={img("mascot")} alt={`${MASCOT_NAME}, a smiling superhero tooth in a teal cape holding a toothbrush, while three small fuzzy sugar bugs creep up its side`} />
+                      <img
+                        src={img("mascot")}
+                        width={900}
+                        height={900}
+                        fetchPriority="high"
+                        alt={`${MASCOT_NAME}, a smiling superhero tooth holding a toothbrush, with three fuzzy sugar bugs at its side`}
+                      />
                     </AspectRatio>
                   </Card>
                 </VStack>
@@ -96,119 +89,81 @@ export default function Home() {
         </Grid>
       </Band>
 
+      <Band muted label="Who this is for">
+        <Reveal gap={6}>
+          <SectionHead title="Find your way in" />
+          <Grid columns={{ minWidth: 240, max: 3 }} gap={4}>
+            {doors.map((d) => (
+              <Card key={d.title}>
+                <VStack gap={3}>
+                  <Photo name={d.photo} alt={d.alt} />
+                  <Heading level={3}>{d.title}</Heading>
+                  <Text color="secondary">{d.body}</Text>
+                  <Link href={d.href} isStandalone>
+                    {d.cta}
+                  </Link>
+                </VStack>
+              </Card>
+            ))}
+          </Grid>
+        </Reveal>
+      </Band>
+
+      <Band label="Program in numbers">
+        <Reveal gap={4}>
+          <Grid columns={{ minWidth: 150, max: 4 }} gap={4}>
+            {numbers.map(([n, l]) => (
+              <VStack key={l} gap={1}>
+                <Text type="display-2" color="accent">
+                  {n}
+                </Text>
+                <Text color="secondary">{l}</Text>
+              </VStack>
+            ))}
+          </Grid>
+          <HStack>
+            <DraftTag label="Draft · figures to confirm" />
+          </HStack>
+        </Reveal>
+      </Band>
+
       <Band muted>
         <Reveal>
-          <Grid columns={{ minWidth: 280, max: 2 }} gap={8} align="center">
-            <SectionHead
-              eyebrow="Why we do this"
-              title="Many kids here can't easily get to a dentist"
-              lead="So we bring the basics to them: how to brush well, why sugar bugs matter, and a kit to practice with at home. Good habits learned early mean fewer emergencies later."
-            />
-            <Card>
-              <VStack gap={2}>
-                <Heading level={3} type="display-1" color="accent">
-                  1
-                </Heading>
-                <Text type="large" weight="medium">
-                  dentist enrolled in Medicaid service in Green County in 2022
-                </Text>
-                <Text type="supporting">Neighboring Rock County had 24. Source: Wisconsin Department of Health Services, 2022.</Text>
-              </VStack>
-            </Card>
-          </Grid>
+          <SectionHead eyebrow="How a visit works" title="Twenty minutes, start to finish" lead="Four volunteers, the teacher in the room, and a kit to take home." />
+          <Card>
+            <VisitTimeline />
+          </Card>
+          <Link href="/smiles" isStandalone>
+            See inside a visit
+          </Link>
         </Reveal>
       </Band>
 
       <Band>
         <Reveal>
-          <SectionHead eyebrow="What guides us" title="Small habits, shared widely" />
-          <Grid columns={{ minWidth: 240, max: 3 }} gap={4}>
-            {pillars.map((p) => (
-              <Card key={p.title}>
-                <VStack gap={3}>
-                  <Icon icon={p.icon} size="lg" color="accent" />
-                  <Heading level={3}>{p.title}</Heading>
-                  <Text color="secondary">{p.body}</Text>
-                </VStack>
-              </Card>
-            ))}
+          <Grid columns={{ minWidth: 280, max: 2 }} gap={8} align="center">
+            <VStack gap={6}>
+              <SectionHead
+                eyebrow="Where we visit"
+                title="Rural kids, few dentists"
+                lead="In 2022, Green County had 1 dentist taking Medicaid. Neighboring Rock County had 24. So we bring the basics to school."
+              />
+              <Text type="supporting">Source: Wisconsin Department of Health Services, 2022.</Text>
+            </VStack>
+            <Card>
+              <CountyMap />
+            </Card>
           </Grid>
         </Reveal>
       </Band>
 
       <TaglineReveal lines={["Your oral health doesn't just help you.", "It helps the people around you."]} />
 
-      <Band>
-        <Reveal>
-          <Card padding={0}>
-            <Grid columns={{ minWidth: 300, max: 2 }} gap={0} align="center">
-              <AspectRatio ratio={4 / 3} fit="cover">
-                <img src={img("classroom")} alt="" />
-              </AspectRatio>
-              <VStack gap={4} padding={6}>
-                <Eyebrow>Our flagship program</Eyebrow>
-                <Heading level={2} type="display-3">
-                  Green County Smiles
-                </Heading>
-                <Text color="secondary">
-                  Trained volunteers visit kindergarten to second grade classrooms for 20 minutes of sink coaching, giant tooth models and a yarn flossing game.
-                  Every child goes home with a brushing kit.
-                </Text>
-                <Grid columns={3} gap={2}>
-                  {[
-                    ["8", "school communities"],
-                    ["~1,000", "children reached"],
-                    ["$0", "cost to schools"],
-                  ].map(([n, l]) => (
-                    <Card key={l} variant="muted" padding={3}>
-                      <VStack gap={1} hAlign="center">
-                        <Text type="large" weight="semibold" color="accent">
-                          {n}
-                        </Text>
-                        <Text type="supporting" justify="center">
-                          {l}
-                        </Text>
-                      </VStack>
-                    </Card>
-                  ))}
-                </Grid>
-                <HStack gap={3} wrap="wrap" vAlign="center">
-                  <DraftTag label="Draft · figures to confirm" />
-                  <Link href="#/smiles" isStandalone>
-                    See how the program works
-                  </Link>
-                </HStack>
-              </VStack>
-            </Grid>
-          </Card>
-        </Reveal>
-      </Band>
-
       <Band muted>
-        <Reveal>
-          <SectionHead eyebrow="Get involved" title="There's a place for you in this" />
-          <Grid columns={{ minWidth: 240, max: 3 }} gap={4}>
-            {ways.map((w) => (
-              <Card key={w.title}>
-                <VStack gap={3}>
-                  <Icon icon={w.icon} size="lg" color="accent" />
-                  <Heading level={3}>{w.title}</Heading>
-                  <Text color="secondary">{w.body}</Text>
-                  <Link href={w.href} isStandalone>
-                    {w.cta}
-                  </Link>
-                </VStack>
-              </Card>
-            ))}
-          </Grid>
-        </Reveal>
-      </Band>
-
-      <Band>
         <Reveal gap={6}>
           <VStack gap={6} hAlign="center">
             <Heading level={2} type="display-2" justify="center" textWrap="balance">
-              Find out how a 20 minute visit changes a classroom
+              Bring Green County Smiles to your classroom
             </Heading>
             <PrimaryCta />
           </VStack>

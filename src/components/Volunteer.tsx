@@ -1,4 +1,3 @@
-import { AspectRatio } from "@astryxdesign/core/AspectRatio";
 import { Card } from "@astryxdesign/core/Card";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { CheckboxList, CheckboxListItem } from "@astryxdesign/core/CheckboxList";
@@ -13,8 +12,7 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { Clock, Toolbox, UsersThree } from "@phosphor-icons/react";
 import { CONTACT_EMAIL, FRIDAYS, MASCOT_NAME, SCHOOLS } from "../config";
 import { FormSection, FormShell, PageIntro, useForm } from "./form";
-import { img } from "./Home";
-import { Band, Reveal } from "./ui";
+import { Band, Photo, Reveal } from "./ui";
 
 // Astryx contact-form template, filled with the Green County Smiles volunteer registration form, v4 (from the notebook).
 
@@ -44,14 +42,10 @@ export default function Volunteer() {
       <PageIntro
         eyebrow="Green County Smiles"
         title="Join the volunteers"
-        lead="Help Green County kids build brushing habits for life. Every extra pair of hands means more children learn to brush well, and take it home to their families."
+        lead="Help Green County kids learn to brush, one 20 minute Friday visit at a time."
       />
       <Reveal gap={4}>
-        <Card padding={0}>
-          <AspectRatio ratio={2} fit="cover">
-            <img src={img("classroom")} alt="" />
-          </AspectRatio>
-        </Card>
+        <Photo name="toothbrush-cups-classroom-sink" alt="Six children's toothbrushes in white and teal cups on a classroom sink counter" ratio={2} />
         <Grid columns={{ minWidth: 180, max: 3 }} gap={3}>
           {what.map((w) => (
             <Card key={w.title} variant="muted">
@@ -160,7 +154,7 @@ export default function Volunteer() {
 
       <Text color="secondary">
         Teacher or school?{" "}
-        <Link href="#/schools" hasUnderline>
+        <Link href="/schools" hasUnderline>
           Register your school
         </Link>
         , or email{" "}

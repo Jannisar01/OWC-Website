@@ -141,7 +141,7 @@ export function FormShell({ form, thanks, button, children }: { form: Form; than
           <Button label="Clear form" variant="ghost" onClick={form.clear} />
           <Text type="supporting">
             Your answers are saved on this device until you send them. We only use them to plan visits.{" "}
-            <Link href="#/privacy" type="supporting" hasUnderline>
+            <Link href="/privacy" type="supporting" hasUnderline>
               Privacy
             </Link>
           </Text>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AppShell } from "@astryxdesign/core/AppShell";
 import { Theme } from "@astryxdesign/core/theme";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -16,21 +16,49 @@ import Smiles from "./components/Smiles";
 import { NotFound, Privacy } from "./components/Simple";
 import Volunteer from "./components/Volunteer";
 
-// Hash routes (#/learn, #/volunteer) so the site works on GitHub Pages with no server rewrites.
-const pages: Record<string, { title: string; Page: () => React.JSX.Element }> = {
-  "": { title: "", Page: Home },
-  smiles: { title: "Green County Smiles", Page: Smiles },
-  learn: { title: "Learn the basics", Page: Learn },
-  volunteer: { title: "Join the volunteers", Page: Volunteer },
-  schools: { title: "Register your school", Page: Schools },
-  privacy: { title: "Privacy and terms", Page: Privacy },
-  // Dormant: the first "Hate the dentist?" homepage. Kept for later, linked from nowhere.
-  classic: { title: "Hate the dentist?", Page: Hero },
+// Real paths (/smiles, /schools) so search engines see every page. Each one is prerendered to its own
+// HTML file at build time (scripts/prerender.mjs), and links are plain anchors that load that file.
+type Page = { title: string; description: string; Page: () => React.JSX.Element; index?: boolean };
+export const pages: Record<string, Page> = {
+  "": {
+    title: "Oral Wellness Clinic · Free school brushing program in Green County, WI",
+    description: "Free tooth brushing lessons in Green County, Wisconsin schools. Register your school, volunteer, or get simple tips for families.",
+    Page: Home,
+    index: true,
+  },
+  smiles: {
+    title: "Green County Smiles · Free school toothbrushing program",
+    description: "A free 20 minute brushing visit for kindergarten to second grade classrooms in Green County, WI, with a brush kit for every child.",
+    Page: Smiles,
+    index: true,
+  },
+  schools: {
+    title: "Register your school · Green County Smiles",
+    description: "Book a free Green County Smiles visit for February 2027. No cost and no teacher prep, for schools in Monroe and across Green County, WI.",
+    Page: Schools,
+    index: true,
+  },
+  volunteer: {
+    title: "Volunteer in Green County, WI · Green County Smiles",
+    description: "Help kids learn to brush on 20 minute Friday visits in Monroe and Green County schools. No dental experience needed.",
+    Page: Volunteer,
+    index: true,
+  },
+  learn: {
+    title: "Brushing tips for families · Oral Wellness Clinic",
+    description: "Simple brushing habits for kids and families, with a two minute brushing timer you can use tonight.",
+    Page: Learn,
+    index: true,
+  },
+  privacy: { title: "Privacy and terms · Oral Wellness Clinic", description: "How Oral Wellness Clinic uses the details you send through its forms.", Page: Privacy },
+  // Dormant: the first "Hate the dentist?" homepage. Kept for later, linked from nowhere, not in the sitemap.
+  classic: { title: "Hate the dentist? · Oral Wellness Clinic", description: "An earlier homepage draft.", Page: Hero },
 };
-const notFound = { title: "Page not found", Page: NotFound };
+export const notFound: Page = { title: "Page not found · Oral Wellness Clinic", description: "This page could not be found.", Page: NotFound };
+
 // Light or dark, remembered on this device. Storage can throw in private mode, so fall back to the system setting.
 const THEME_KEY = "owc-theme";
-const initialMode = (): "light" | "dark" => {
+const savedMode = (): "light" | "dark" => {
   try {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === "light" || saved === "dark") return saved;
@@ -39,13 +67,12 @@ const initialMode = (): "light" | "dark" => {
   }
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
-const readRoute = () => window.location.hash.replace(/^#\/?/, "");
 
-export default function App() {
-  const [route, setRoute] = useState(readRoute);
+export default function App({ route }: { route: string }) {
   const page = pages[route] ?? notFound;
-  const first = useRef(true);
-  const [mode, setMode] = useState(initialMode);
+  // Prerendered HTML is always light; the saved choice applies right after hydration.
+  const [mode, setMode] = useState<"light" | "dark">("light");
+  useEffect(() => setMode(savedMode()), []);
   const toggleMode = () =>
     setMode((m) => {
       const next = m === "dark" ? "light" : "dark";
@@ -57,27 +84,6 @@ export default function App() {
       return next;
     });
 
-  useEffect(() => {
-    const onHash = () => setRoute(readRoute());
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, []);
-
-  useEffect(() => {
-    document.title = page.title ? `${page.title} · Oral Wellness Clinic` : "Oral Wellness Clinic";
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    // Screen readers get no page-load cue on a hash change, so move focus to the new page heading.
-    window.scrollTo(0, 0);
-    const h1 = document.querySelector<HTMLElement>("h1");
-    if (h1) {
-      h1.tabIndex = -1;
-      h1.focus({ preventScroll: true });
-    }
-  }, [page]);
-
   return (
     <Theme theme={themes[defaultThemeSlug]} mode={mode}>
       <AppShell
@@ -86,9 +92,9 @@ export default function App() {
         topNav={
           <TopNav
             label="Main"
-            heading={<TopNavHeading heading="Oral Wellness Clinic" headingHref="#/" logo={<Icon icon={Tooth} color="accent" size="lg" />} />}
-            startContent={[...nav, { label: "Volunteer", href: "#/volunteer" }].map((l) => (
-              <TopNavItem key={l.href} label={l.label} href={l.href} isSelected={l.href === `#/${route}`} />
+            heading={<TopNavHeading heading="Oral Wellness Clinic" headingHref="/" logo={<Icon icon={Tooth} color="accent" size="lg" />} />}
+            startContent={[...nav, { label: "Volunteer", href: "/volunteer" }].map((l) => (
+              <TopNavItem key={l.href} label={l.label} href={l.href} isSelected={l.href === `/${route}`} />
             ))}
             endContent={
               <Button
