@@ -4,7 +4,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
 import { Divider } from "@astryxdesign/core/Divider";
 import { Heading } from "@astryxdesign/core/Heading";
-import { VStack } from "@astryxdesign/core/Layout";
+import { HStack, VStack } from "@astryxdesign/core/Layout";
 import { Link } from "@astryxdesign/core/Link";
 import { Text } from "@astryxdesign/core/Text";
 import { CONTACT_EMAIL, FORM_ENDPOINT } from "../config";
@@ -152,16 +152,24 @@ export function FormShell({ form, thanks, button, children }: { form: Form; than
   );
 }
 
-export function PageIntro({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
+// Centered page hero, same shape as the homepage hero.
+export function PageIntro({ eyebrow, title, lead, actions }: { eyebrow: string; title: string; lead: string; actions?: ReactNode }) {
   return (
-    <VStack gap={3}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <Heading level={1} type="display-2" textWrap="balance">
-        {title}
-      </Heading>
-      <Text type="large" weight="normal" color="secondary" textWrap="pretty">
-        {lead}
-      </Text>
+    <VStack gap={6} hAlign="center">
+      <VStack gap={3} hAlign="center" maxWidth={720}>
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <Heading level={1} type="display-1" justify="center" textWrap="balance">
+          {title}
+        </Heading>
+        <Text type="large" weight="normal" color="secondary" justify="center" textWrap="pretty">
+          {lead}
+        </Text>
+      </VStack>
+      {actions && (
+        <HStack gap={3} wrap="wrap" hAlign="center">
+          {actions}
+        </HStack>
+      )}
     </VStack>
   );
 }

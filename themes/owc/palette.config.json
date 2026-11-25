@@ -4,12 +4,13 @@
     {
       "id": "accent",
       "name": "Accent",
-      "seed": "#0f6b85",
+      "seed": "#090909",
+      "kind": "neutral",
       "anchors": [
         {
           "mode": "light",
-          "stop": 40,
-          "color": "#0f6b85",
+          "stop": 5,
+          "color": "#090909",
           "policy": "exact"
         }
       ]

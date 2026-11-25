@@ -68,3 +68,31 @@ svg[role="img"][aria-labelledby] {
   height: auto;
   margin-inline: auto;
 }
+
+/* OpenWorks-inspired type details: small uppercase monospace labels in a warm dark brown,
+   and headings at medium weight with tight tracking. */
+.mono-label {
+  font-family: "Geist Mono Variable", ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: light-dark(#392b0b, #d8c7a1);
+}
+.astryx-heading {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Hero slideshow (HeroMotion.tsx): stacked photos crossfade, the visible one pushes in slowly. */
+.hero-motion { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.hero-motion picture { position: absolute; inset: 0; opacity: 0; transition: opacity 1000ms var(--ease-out); }
+.hero-motion picture[data-on="true"] { opacity: 1; }
+.hero-motion img { width: 100%; height: 100%; object-fit: cover; }
+.hero-motion picture[data-on="true"] img { animation: hero-push 5200ms var(--ease-out) both; }
+@keyframes hero-push { from { transform: scale(1); } to { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-motion picture { transition: none; }
+  .hero-motion picture[data-on="true"] img { animation: none; }
+}

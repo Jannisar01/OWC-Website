@@ -132,43 +132,63 @@ function BrushTimer() {
 
 export default function Learn() {
   return (
-    <Band width={840}>
-      <PageIntro eyebrow="For families" title="Learn the basics" lead="Four small habits that keep you out of the dentist's chair. All of them are doable." />
-      <Reveal gap={4}>
-        <Grid columns={{ minWidth: 280, max: 2 }} gap={4}>
-          {topics.map((t) => (
-            <Card key={t.title}>
+    <>
+      <Band>
+        <PageIntro
+          eyebrow="For families"
+          title="Learn the basics"
+          lead="Four small habits that keep you out of the dentist's chair. All of them are doable."
+          actions={
+            <>
+              <Button label="Try the timer" variant="primary" size="lg" href="#timer" />
+              <Button label="Book a free visit" size="lg" href="/schools" />
+            </>
+          }
+        />
+      </Band>
+      <Band muted>
+        <Reveal gap={4}>
+          <Grid columns={{ minWidth: 280, max: 2 }} gap={4}>
+            {topics.map((t) => (
+              <Card key={t.title}>
+                <VStack gap={3}>
+                  <HStack gap={3} hAlign="between" vAlign="center" wrap="wrap">
+                    <Icon icon={t.icon} size="lg" color="accent" />
+                    <DraftTag />
+                  </HStack>
+                  <Heading level={2}>{t.title}</Heading>
+                  <Text color="secondary">{t.body}</Text>
+                </VStack>
+              </Card>
+            ))}
+          </Grid>
+        </Reveal>
+      </Band>
+      <Band>
+        <Reveal gap={4}>
+          <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
+            <Card variant="muted">
               <VStack gap={3}>
-                <HStack gap={3} hAlign="between" vAlign="center" wrap="wrap">
-                  <Icon icon={t.icon} size="lg" color="accent" />
-                  <DraftTag />
-                </HStack>
-                <Heading level={2}>{t.title}</Heading>
-                <Text color="secondary">{t.body}</Text>
+                <Heading level={2}>Why sugar matters</Heading>
+                <SugarChain />
               </VStack>
             </Card>
-          ))}
-        </Grid>
-      </Reveal>
-      <Reveal gap={4}>
-        <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
-          <Card>
-            <VStack gap={3}>
-              <Heading level={2}>Why sugar matters</Heading>
-              <SugarChain />
-            </VStack>
-          </Card>
-          <Card>
-            <VStack gap={3}>
-              <Heading level={2}>How much toothpaste</Heading>
-              <ToothpasteAmount />
-            </VStack>
-          </Card>
-        </Grid>
-      </Reveal>
-      <Reveal>
-        <BrushTimer />
-      </Reveal>
-    </Band>
+            <Card variant="muted">
+              <VStack gap={3}>
+                <Heading level={2}>How much toothpaste</Heading>
+                <ToothpasteAmount />
+              </VStack>
+            </Card>
+          </Grid>
+        </Reveal>
+      </Band>
+      <Band muted width={840}>
+        <VStack id="timer">
+          <Reveal>
+            <BrushTimer />
+          </Reveal>
+        </VStack>
+      </Band>
+    </>
   );
 }

@@ -9,3 +9,5 @@ export const SCHOOLS = {
   County: ["Juda", "New Glarus", "Brodhead", "Albany", "Monticello", "Argyle", "Black Hawk", "Pecatonica"],
 };
 export const FRIDAYS = ["Feb 5, 2027", "Feb 12, 2027", "Feb 19, 2027", "Feb 26, 2027"];
+// Map pin order: the Home list numbers towns the same way.
+export const MAP_ORDER = ["Monroe", ...SCHOOLS.County];

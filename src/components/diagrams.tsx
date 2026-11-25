@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from "react";
+import { MAP_ORDER } from "../config";
 
 // Every color comes from the owc theme tokens so light and dark mode both work.
 const C = {
@@ -393,16 +394,13 @@ export function CountyMap() {
           <rect x={20} y={20} width={320} height={280} rx={18} fill={C.muted} stroke={C.line} strokeWidth={SW} />
           {TOWNS.map((t) => (
             <g key={t.name}>
-              <circle
-                cx={t.x}
-                cy={t.y}
-                r={t.seat ? 9 : 6}
-                fill={C.accent}
-                stroke={t.seat ? C.surface : "none"}
-                strokeWidth={3}
-              />
+              {/* Numbered pin, matching the numbered town list beside the map. */}
+              <circle cx={t.x} cy={t.y} r={11} fill={C.accent} />
+              <text x={t.x} y={t.y + 4.5} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.onAccent}>
+                {MAP_ORDER.indexOf(t.name) + 1}
+              </text>
               <text
-                x={t.left ? t.x - 12 : t.x + 14}
+                x={t.left ? t.x - 16 : t.x + 16}
                 y={t.y + 5}
                 textAnchor={t.left ? "end" : "start"}
                 fontSize={15}
@@ -411,7 +409,7 @@ export function CountyMap() {
                 {t.name}
               </text>
               {t.seat && (
-                <text x={t.x + 14} y={t.y + 23} fontSize={14} fill={C.textSoft}>
+                <text x={t.x + 16} y={t.y + 23} fontSize={14} fill={C.textSoft}>
                   county seat
                 </text>
               )}

@@ -4,8 +4,8 @@
 // prettier-ignore
 export const owcPaletteRefs = {
   accent: {
-    light: {35: '#0c5e75', 40: '#0f6b85', 85: '#92e2ff'},
-    dark: {30: '#004f64', 70: '#62b8d7', 80: '#88d3ee'},
+    light: {5: '#090909', 35: '#525252', 85: '#d4d4d4'},
+    dark: {30: '#474747', 70: '#ababab', 80: '#c6c6c6'},
   },
   white: '#ffffff',
   black: '#000000',

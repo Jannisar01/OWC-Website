@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
 import { Grid } from "@astryxdesign/core/Grid";
@@ -9,7 +10,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { Token } from "@astryxdesign/core/Token";
 import { ArrowRight, Balloon, Bug, Drop, Gift } from "@phosphor-icons/react";
 import { BrushAngle, MouthQuarters, ToothSurfaces, VisitTimeline } from "./diagrams";
-import { Band, DraftTag, Eyebrow, Faq, Photo, Reveal, SectionHead, TaglineReveal } from "./ui";
+import { Band, DraftTag, Eyebrow, Faq, Photo, Reveal, TaglineReveal } from "./ui";
 
 // Content from the Green County Smiles notebook, cut to the research word budget and carried by diagrams.
 // Kept free of personal names and contact details on purpose.
@@ -39,6 +40,26 @@ const faq = [
   { q: "Is anything in Spanish?", a: "Yes. Brush cards, an adult guide and song verses are translated." },
 ];
 
+// Home's section heading: eyebrow over a display-2 title, left aligned.
+function Head({ eyebrow, title, lead, aside }: { eyebrow: string; title: string; lead?: string; aside?: ReactNode }) {
+  return (
+    <HStack gap={4} wrap="wrap" hAlign="between" vAlign="end">
+      <VStack gap={3} maxWidth={680}>
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <Heading level={2} type="display-2" textWrap="balance">
+          {title}
+        </Heading>
+        {lead && (
+          <Text type="large" weight="normal" color="secondary" textWrap="pretty">
+            {lead}
+          </Text>
+        )}
+      </VStack>
+      {aside}
+    </HStack>
+  );
+}
+
 function PrimaryCta({ inverse }: { inverse?: boolean }) {
   return <Button label={PRIMARY.label} variant={inverse ? "secondary" : "primary"} size="lg" href={PRIMARY.href} endContent={<Icon icon={ArrowRight} size="sm" />} />;
 }
@@ -47,28 +68,29 @@ export default function Smiles() {
   return (
     <>
       <Band>
-        <Grid columns={{ minWidth: 300, max: 2 }} gap={10} align="center">
-          <VStack gap={6}>
-            <VStack gap={3}>
+        <VStack gap={10}>
+          <VStack gap={6} hAlign="center">
+            <VStack gap={3} hAlign="center" maxWidth={720}>
               <Eyebrow>Our flagship program</Eyebrow>
-              <Heading level={1} type="display-1" textWrap="balance">
+              <Heading level={1} type="display-1" justify="center" textWrap="balance">
                 Brushing at school, as normal as handwashing.
               </Heading>
-              <Text type="large" weight="normal" color="secondary" textWrap="pretty">
+              <Text type="large" weight="normal" color="secondary" justify="center" textWrap="pretty">
                 Green County Smiles brings free, twenty minute brushing lessons to young students across Green County, Wisconsin.
               </Text>
             </VStack>
-            <HStack>
+            <HStack gap={3} wrap="wrap" hAlign="center">
               <PrimaryCta />
+              <Button label="Join the volunteers" size="lg" href="/volunteer" />
             </HStack>
           </VStack>
-          <Photo name="hands-brushing-at-sink" alt="Adult hands at a running sink, one holding a teal toothbrush with a pea sized dot of toothpaste" priority />
-        </Grid>
+          <Photo name="toothbrush-cups-classroom-sink" alt="Six children's toothbrushes in white and teal cups on a classroom sink counter" ratio={16 / 9} priority />
+        </VStack>
       </Band>
 
       <Band muted>
         <Reveal>
-          <SectionHead eyebrow="Inside a visit" title="Twenty minutes, four parts" />
+          <Head eyebrow="Inside a visit" title="Twenty minutes, four parts" />
           <Card>
             <VisitTimeline />
           </Card>
@@ -86,7 +108,7 @@ export default function Smiles() {
 
       <Band>
         <Reveal>
-          <SectionHead eyebrow="What we teach" title="The brush, in three pictures" aside={<DraftTag />} />
+          <Head eyebrow="What we teach" title="The brush, in three pictures" aside={<DraftTag />} />
           <Grid columns={{ minWidth: 240, max: 3 }} gap={4}>
             {[
               { title: "Two minutes, four quarters", D: MouthQuarters },
@@ -109,7 +131,7 @@ export default function Smiles() {
 
       <Band muted>
         <Reveal>
-          <SectionHead eyebrow="Why it matters here" title="Few dentists, so we start at school" aside={<DraftTag label="Draft · figures to confirm" />} />
+          <Head eyebrow="Why it matters here" title="Few dentists, so we start at school" aside={<DraftTag label="Draft · figures to confirm" />} />
           <Grid columns={{ minWidth: 150, max: 4 }} gap={4}>
             {stats.map((s) => (
               <VStack key={s.label} gap={1}>
@@ -129,7 +151,7 @@ export default function Smiles() {
           <Grid columns={{ minWidth: 280, max: 2 }} gap={8} align="center">
             <Photo name="free-dental-kit-flat-lay" alt="A free dental kit seen from above: a teal toothbrush, a toothpaste tube, floss, a sand timer and a picture card" />
             <VStack gap={4}>
-              <SectionHead eyebrow="Who it's for" title="Kindergarten to second grade" lead="Plus early childhood centers and Head Start, across Green County." />
+              <Head eyebrow="Who it's for" title="Kindergarten to second grade" lead="Plus early childhood centers and Head Start, across Green County." />
               <HStack gap={2} wrap="wrap">
                 {["Juda", "New Glarus", "Albany", "Monticello", "Black Hawk", "Argyle", "Brodhead", "Pecatonica", "Monroe"].map((s) => (
                   <Token key={s} label={s} />
@@ -142,7 +164,7 @@ export default function Smiles() {
 
       <Band width={760} muted>
         <Reveal gap={6}>
-          <SectionHead eyebrow="Questions" title="Quick answers" />
+          <Head eyebrow="Questions" title="Quick answers" />
           <Faq items={faq} />
         </Reveal>
       </Band>

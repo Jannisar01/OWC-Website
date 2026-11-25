@@ -4,11 +4,6 @@
   "mode": "both",
   "settings": [
     {
-      "thing": "accent",
-      "value": "#0f6b85",
-      "source": "dial"
-    },
-    {
       "thing": "font",
       "value": "geist",
       "source": "dial"
@@ -27,8 +22,25 @@
       "thing": "--font-family-heading",
       "value": "\"Geist Variable\", system-ui, sans-serif",
       "source": "token"
+    },
+    {
+      "thing": "accent",
+      "value": "#090909",
+      "source": "dial"
+    },
+    {
+      "thing": "corners",
+      "value": "pill",
+      "source": "dial",
+      "on": "button"
+    },
+    {
+      "thing": "border-radius",
+      "value": "24px",
+      "source": "property",
+      "on": "card"
     }
   ],
   "lifted": [],
-  "palette": "d37d5059b422b691b6c1ea48671beaf2a30db058b69d9f167e11990976b54d38"
+  "palette": "f0e04035ec7bb6065f210e4ec8413a7692e4809a2822d4da6ce8cb65f333c27c"
 }

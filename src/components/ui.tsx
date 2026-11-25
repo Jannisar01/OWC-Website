@@ -26,9 +26,9 @@ export function Band({ children, muted, label, width = 1040 }: { children: React
 
 export function Eyebrow({ children }: { children: string }) {
   return (
-    <Text type="label" color="accent">
-      {children}
-    </Text>
+    <VStack className="mono-label">
+      <Text type="inherit">{children}</Text>
+    </VStack>
   );
 }
 
