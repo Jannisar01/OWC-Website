@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
@@ -36,7 +36,15 @@ export function toPayload(formName: string, values: Record<string, Value>) {
 }
 
 export function useForm(formName: string, rules: Record<string, { rules: Rule[]; label: string }>) {
-  const [values, setValues] = useState<Record<string, Value>>({});
+  // Drafts survive a refresh or a closed tab (builder-ui-design: never lose a user's work). Storage can throw in private mode.
+  const key = `owc-draft-${formName}`;
+  const [values, setValues] = useState<Record<string, Value>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(key) ?? "{}");
+    } catch {
+      return {};
+    }
+  });
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
@@ -46,6 +54,15 @@ export function useForm(formName: string, rules: Record<string, { rules: Rule[];
       const msg = check(values[k], r.rules, r.label);
       if (msg) errors[k] = msg;
     }
+
+  useEffect(() => {
+    try {
+      if (status === "sent") localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify(values));
+    } catch {
+      /* no storage: the form still works, it just won't remember drafts */
+    }
+  }, [key, values, status]);
 
   const str = (k: string) => (values[k] as string) ?? "";
   const list = (k: string) => (values[k] as string[]) ?? [];
@@ -79,7 +96,12 @@ export function useForm(formName: string, rules: Record<string, { rules: Rule[];
     }
   }
 
-  return { str, list, bool, set, err, errorCount: Object.keys(errors).length, status, submit };
+  const clear = () => {
+    setValues({});
+    setSubmitted(false);
+  };
+
+  return { str, list, bool, set, err, clear, errorCount: Object.keys(errors).length, status, submit };
 }
 
 export type Form = ReturnType<typeof useForm>;
@@ -116,8 +138,9 @@ export function FormShell({ form, thanks, button, children }: { form: Form; than
             )}
           </VStack>
           <Button label={button} type="submit" variant="primary" size="lg" width="100%" isLoading={form.status === "sending"} />
+          <Button label="Clear form" variant="ghost" onClick={form.clear} />
           <Text type="supporting">
-            We only use these details to plan visits.{" "}
+            Your answers are saved on this device until you send them. We only use them to plan visits.{" "}
             <Link href="#/privacy" type="supporting" hasUnderline>
               Privacy
             </Link>

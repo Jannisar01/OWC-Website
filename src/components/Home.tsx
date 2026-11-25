@@ -67,15 +67,32 @@ export default function Home() {
               </Text>
             </HStack>
           </VStack>
-          {/* Concept art generated in ChatGPT, not the final mascot. Swap img/mascot.webp when the client's art is ready. */}
-          <VStack gap={2} hAlign="start">
-            <Card padding={0} elevation="med" width="100%">
-              <AspectRatio ratio={1} fit="cover">
-                <img src={img("mascot")} alt={`${MASCOT_NAME}, a smiling superhero tooth in a teal cape holding a toothbrush, while three small fuzzy sugar bugs creep up its side`} />
-              </AspectRatio>
-            </Card>
-            <Token label="Concept art · placeholder" size="sm" />
-          </VStack>
+          {/* Editorial collage (builder-ui-design direction E): the art breaks out of a muted teal block,
+              with tiny letter spaced side text. Concept art generated in ChatGPT, not the final mascot. */}
+          <HStack gap={3} vAlign="stretch">
+            <VStack className="side-label" justify="end">
+              <Text type="label" color="secondary">
+                Green County Smiles · Friday visits
+              </Text>
+            </VStack>
+            <VStack gap={3} width="100%">
+              <VStack className="relative" paddingInlineStart={8} paddingBlockEnd={8}>
+                <VStack className="absolute bottom-0 left-0 h-5/6 w-5/6">
+                  <Card variant="teal" height="100%" />
+                </VStack>
+                <VStack className="relative">
+                  <Card padding={0} elevation="med" width="100%">
+                    <AspectRatio ratio={1} fit="cover">
+                      <img src={img("mascot")} alt={`${MASCOT_NAME}, a smiling superhero tooth in a teal cape holding a toothbrush, while three small fuzzy sugar bugs creep up its side`} />
+                    </AspectRatio>
+                  </Card>
+                </VStack>
+              </VStack>
+              <HStack>
+                <Token label="Concept art · placeholder" size="sm" />
+              </HStack>
+            </VStack>
+          </HStack>
         </Grid>
       </Band>
 

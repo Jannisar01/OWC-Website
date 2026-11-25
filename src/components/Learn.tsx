@@ -64,6 +64,22 @@ function BrushTimer() {
     return () => window.clearInterval(id);
   }, [running, done]);
 
+  // Keyboard shortcuts: Space starts or pauses, R resets. Ignored while typing in a field.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof Element && e.target.closest("input, textarea, button, a")) return;
+      if (e.key === " " && !done) {
+        e.preventDefault();
+        setRunning((r) => !r);
+      } else if (e.key.toLowerCase() === "r") {
+        setRunning(false);
+        setLeft(TOTAL);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [done]);
+
   const prompt = done ? "Two mindful minutes, done. Nice work." : started ? prompts[step].text : "Three questions will pop up as you brush.";
 
   return (
@@ -90,6 +106,9 @@ function BrushTimer() {
         </Stepper>
         <Text type="large" justify="center" aria-live="polite">
           {prompt}
+        </Text>
+        <Text type="supporting" justify="center">
+          Shortcuts: <Text type="code">Space</Text> start or pause, <Text type="code">R</Text> reset
         </Text>
         <HStack gap={3} wrap="wrap" hAlign="center">
           {!done && <Button label={running ? "Pause" : started ? "Resume" : "Start"} variant="primary" onClick={() => setRunning((r) => !r)} />}

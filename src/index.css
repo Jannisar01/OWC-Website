@@ -7,7 +7,7 @@
 
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); /* builder-ui-design entrance curve */
   --color-ink: #10293a;
   --color-ink-soft: #4a6273;
   --color-blue: #0f6b85;
@@ -16,15 +16,27 @@
   --color-warm: #fde3d3;
 }
 
-/* Scroll reveal: rise 32px and fade in once, on the skill's base curve. */
-.reveal {
+/* Scroll reveal: children rise and fade in once, staggered 60ms so the eye lands on the heading first.
+   450ms keeps reveals inside the 350 to 500ms range for panels. */
+.reveal > * {
   opacity: 0;
-  transform: translateY(2rem);
-  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+  transform: translateY(1.5rem);
+  transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out);
 }
-.reveal[data-shown="true"] {
+.reveal > *:nth-child(2) { transition-delay: 60ms; }
+.reveal > *:nth-child(3) { transition-delay: 120ms; }
+.reveal > *:nth-child(n + 4) { transition-delay: 180ms; }
+.reveal[data-shown="true"] > * {
   opacity: 1;
   transform: none;
+}
+
+/* Editorial side text: tiny, letter spaced, set vertically beside the hero art. */
+.side-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 /* Tagline reveal: each word goes from muted to full as it crosses the trigger line. */
@@ -37,6 +49,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { transform: none; }
+  .reveal > * { transform: none; transition-delay: 0ms; }
   .tagline span[data-on] { opacity: 1; transition: none; }
+}
+
+/* Print: drop the site chrome and animation states so a school can print the program page cleanly. */
+@media print {
+  header, nav, [aria-label="Site footer"], button { display: none !important; }
+  .reveal > *, .tagline span[data-on] { opacity: 1 !important; transform: none !important; }
 }

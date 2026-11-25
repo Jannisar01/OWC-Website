@@ -3,7 +3,8 @@ import { AppShell } from "@astryxdesign/core/AppShell";
 import { Theme } from "@astryxdesign/core/theme";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TopNav, TopNavHeading, TopNavItem } from "@astryxdesign/core/TopNav";
-import { Tooth } from "@phosphor-icons/react";
+import { Button } from "@astryxdesign/core/Button";
+import { Moon, Sun, Tooth } from "@phosphor-icons/react";
 import { themes, defaultThemeSlug } from "./astryx-themes";
 import { nav } from "./nav";
 import Footer from "./components/Footer";
@@ -27,12 +28,34 @@ const pages: Record<string, { title: string; Page: () => React.JSX.Element }> = 
   classic: { title: "Hate the dentist?", Page: Hero },
 };
 const notFound = { title: "Page not found", Page: NotFound };
+// Light or dark, remembered on this device. Storage can throw in private mode, so fall back to the system setting.
+const THEME_KEY = "owc-theme";
+const initialMode = (): "light" | "dark" => {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    /* ignore */
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+};
 const readRoute = () => window.location.hash.replace(/^#\/?/, "");
 
 export default function App() {
   const [route, setRoute] = useState(readRoute);
   const page = pages[route] ?? notFound;
   const first = useRef(true);
+  const [mode, setMode] = useState(initialMode);
+  const toggleMode = () =>
+    setMode((m) => {
+      const next = m === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
 
   useEffect(() => {
     const onHash = () => setRoute(readRoute());
@@ -56,7 +79,7 @@ export default function App() {
   }, [page]);
 
   return (
-    <Theme theme={themes[defaultThemeSlug]}>
+    <Theme theme={themes[defaultThemeSlug]} mode={mode}>
       <AppShell
         height="auto"
         variant="surface"
@@ -67,6 +90,16 @@ export default function App() {
             startContent={[...nav, { label: "Volunteer", href: "#/volunteer" }].map((l) => (
               <TopNavItem key={l.href} label={l.label} href={l.href} isSelected={l.href === `#/${route}`} />
             ))}
+            endContent={
+              <Button
+                label={mode === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+                isIconOnly
+                variant="ghost"
+                size="sm"
+                icon={<Icon icon={mode === "dark" ? Sun : Moon} />}
+                onClick={toggleMode}
+              />
+            }
           />
         }
       >

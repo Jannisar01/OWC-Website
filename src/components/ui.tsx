@@ -51,7 +51,7 @@ export function SectionHead({ eyebrow, title, lead, aside }: { eyebrow?: string;
 
 /** Marks copy or figures still waiting on the clinician's sign-off. */
 export function DraftTag({ label = "Draft · pending clinician review" }: { label?: string }) {
-  return <Token label={label} color="orange" size="sm" />;
+  return <Token label={label} size="sm" />;
 }
 
 // Fades a block up into place the first time it enters the viewport. IntersectionObserver, never a scroll listener.
