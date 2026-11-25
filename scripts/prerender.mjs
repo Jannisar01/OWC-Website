@@ -45,7 +45,8 @@ function write(file, html) {
   writeFileSync(file, html);
 }
 
-for (const [route, meta] of Object.entries(pages)) write(join(dist, route, "index.html"), page(route, meta));
+// /smiles.html is served at /smiles with no redirect; a smiles/index.html folder would 307 to /smiles/.
+for (const [route, meta] of Object.entries(pages)) write(join(dist, route ? `${route}.html` : "index.html"), page(route, meta));
 write(join(dist, "404.html"), page("404", notFound).replace(/<link rel="canonical"[^>]*>/, ""));
 
 const indexed = Object.entries(pages).filter(([, m]) => m.index).map(([r]) => SITE + (r ? `/${r}` : "/"));
