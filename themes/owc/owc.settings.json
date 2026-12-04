@@ -24,11 +24,6 @@
       "source": "token"
     },
     {
-      "thing": "accent",
-      "value": "#090909",
-      "source": "dial"
-    },
-    {
       "thing": "corners",
       "value": "pill",
       "source": "dial",
@@ -39,8 +34,13 @@
       "value": "24px",
       "source": "property",
       "on": "card"
+    },
+    {
+      "thing": "accent",
+      "value": "#7e44b0",
+      "source": "dial"
     }
   ],
   "lifted": [],
-  "palette": "f0e04035ec7bb6065f210e4ec8413a7692e4809a2822d4da6ce8cb65f333c27c"
+  "palette": "3f3bbac38db5b216e13e30178246c57a54b3c5057bc96addb7cd4538807db155"
 }
