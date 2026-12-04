@@ -197,7 +197,7 @@ svg[role="img"][aria-labelledby] {
 .scroll-banner-hero svg { height: max(12rem, 47.3vw); overflow: visible; }
 
 /* "What we offer" on the accent purple, all text white. */
-.band-accent { background: var(--color-accent) !important; }
+.band-accent { background: #7e44b0 !important; } /* the brand purple in both modes; the dark theme accent is too light under white text */
 .band-accent, .band-accent :where(h1, h2, h3, p, span, a, .mono-label) { color: #fff !important; }
 
 /* 3D county map (CountyMap.tsx): the tile's sides sit under the canvas and show through where the
@@ -231,3 +231,13 @@ html[data-theme="light"] .county-map .maplibregl-canvas { mix-blend-mode: multip
   .county-map { aspect-ratio: 4 / 5; }
   .map-pin-label { font-size: 10px; padding: 1px 6px; }
 }
+
+/* Footer (Footer.tsx): purple, newsletter and contact on top, grouped links under a soft rule. */
+.band-accent label { color: #fff !important; }
+.band-accent hr, .band-accent [role="separator"] { border-color: rgb(255 255 255 / 0.3) !important; background: rgb(255 255 255 / 0.3) !important; }
+.site-footer a:hover { text-decoration: underline; }
+.footer-signup { width: 100%; max-width: 30rem; }
+.footer-email { flex: 1 1 14rem; }
+.footer-sparkles { width: 4.5rem; height: auto; color: #fff; }
+.footer-tooth { width: 9rem; height: auto; flex: none; }
+@media (max-width: 640px) { .footer-contact { justify-content: flex-start !important; } }
