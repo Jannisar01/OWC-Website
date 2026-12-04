@@ -1,12 +1,17 @@
+import "@fontsource/fredoka/600.css";
 import { useEffect, useState } from "react";
 import { AppShell } from "@astryxdesign/core/AppShell";
 import { Theme } from "@astryxdesign/core/theme";
 import { Icon } from "@astryxdesign/core/Icon";
-import { TopNav, TopNavHeading, TopNavItem } from "@astryxdesign/core/TopNav";
+import { TopNav, TopNavItem } from "@astryxdesign/core/TopNav";
+import { Divider } from "@astryxdesign/core/Divider";
+import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Button } from "@astryxdesign/core/Button";
-import { Moon, Sun, Tooth } from "@phosphor-icons/react";
+import { HStack } from "@astryxdesign/core/Layout";
+import { Moon, Sun } from "@phosphor-icons/react";
 import { themes, defaultThemeSlug } from "./astryx-themes";
 import { nav } from "./nav";
+import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Home from "./components/Home";
@@ -50,6 +55,12 @@ export const pages: Record<string, Page> = {
     Page: Learn,
     index: true,
   },
+  contact: {
+    title: "Contact us · Oral Wellness Clinic",
+    description: "Get in touch with Oral Wellness Clinic in Green County, Wisconsin about school visits, volunteering or any question.",
+    Page: Contact,
+    index: true,
+  },
   privacy: { title: "Privacy and terms · Oral Wellness Clinic", description: "How Oral Wellness Clinic uses the details you send through its forms.", Page: Privacy },
   // Dormant: the first "Hate the dentist?" homepage. Kept for later, linked from nowhere, not in the sitemap.
   classic: { title: "Hate the dentist? · Oral Wellness Clinic", description: "An earlier homepage draft.", Page: Hero },
@@ -73,16 +84,14 @@ export default function App({ route }: { route: string }) {
   // Prerendered HTML is always light; the saved choice applies right after hydration.
   const [mode, setMode] = useState<"light" | "dark">("light");
   useEffect(() => setMode(savedMode()), []);
-  const toggleMode = () =>
-    setMode((m) => {
-      const next = m === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem(THEME_KEY, next);
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
+  const setTheme = (next: "light" | "dark") => {
+    setMode(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      /* ignore */
+    }
+  };
 
   return (
     <Theme theme={themes[defaultThemeSlug]} mode={mode}>
@@ -92,19 +101,25 @@ export default function App({ route }: { route: string }) {
         topNav={
           <TopNav
             label="Main"
-            heading={<TopNavHeading heading="Oral Wellness Clinic" headingHref="/" logo={<Icon icon={Tooth} color="accent" size="lg" />} />}
-            startContent={[...nav, { label: "Volunteer", href: "/volunteer" }].map((l) => (
-              <TopNavItem key={l.href} label={l.label} href={l.href} isSelected={l.href === `/${route}`} />
-            ))}
+            centerContent={
+              <HStack gap={1} vAlign="center" className="nav-links">
+                {[{ label: "Home", href: "/" }, ...nav, { label: "Contact", href: "/contact" }].map((l, i) => (
+                  <HStack key={l.href} gap={1} vAlign="center">
+                    {i > 0 && <Divider orientation="vertical" />}
+                    <TopNavItem label={l.label} href={l.href} isSelected={l.href === `/${route}`} />
+                  </HStack>
+                ))}
+              </HStack>
+            }
             endContent={
-              <Button
-                label={mode === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-                isIconOnly
-                variant="ghost"
-                size="sm"
-                icon={<Icon icon={mode === "dark" ? Sun : Moon} />}
-                onClick={toggleMode}
-              />
+              <HStack gap={3} vAlign="center">
+                {/* A labelled two way switch reads as "change the theme" at a glance, unlike a lone icon. */}
+                <SegmentedControl label="Colour theme" size="sm" value={mode} onChange={(v) => setTheme(v as "light" | "dark")}>
+                  <SegmentedControlItem value="light" label="Light" icon={<Icon icon={Sun} size="sm" />} />
+                  <SegmentedControlItem value="dark" label="Dark" icon={<Icon icon={Moon} size="sm" />} />
+                </SegmentedControl>
+                <Button label="Register as a volunteer" variant="primary" size="sm" href="/volunteer" />
+              </HStack>
             }
           />
         }

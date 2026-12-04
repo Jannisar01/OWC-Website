@@ -10,7 +10,8 @@ import { Text } from "@astryxdesign/core/Text";
 import { Token } from "@astryxdesign/core/Token";
 import { ArrowRight, Balloon, Bug, Drop, Gift } from "@phosphor-icons/react";
 import { BrushAngle, MouthQuarters, ToothSurfaces, VisitTimeline } from "./diagrams";
-import { Band, DraftTag, Eyebrow, Faq, Photo, Reveal, TaglineReveal } from "./ui";
+import { Band, DraftTag, Eyebrow, Faq, LitText, Photo, Reveal, TaglineReveal } from "./ui";
+import ScrollBanner from "./ScrollBanner";
 
 // Content from the Green County Smiles notebook, cut to the research word budget and carried by diagrams.
 // Kept free of personal names and contact details on purpose.
@@ -47,7 +48,7 @@ function Head({ eyebrow, title, lead, aside }: { eyebrow: string; title: string;
       <VStack gap={3} maxWidth={680}>
         <Eyebrow>{eyebrow}</Eyebrow>
         <Heading level={2} type="display-2" textWrap="balance">
-          {title}
+          <LitText text={title} />
         </Heading>
         {lead && (
           <Text type="large" weight="normal" color="secondary" textWrap="pretty">
@@ -73,7 +74,7 @@ export default function Smiles() {
             <VStack gap={3} hAlign="center" maxWidth={720}>
               <Eyebrow>Our flagship program</Eyebrow>
               <Heading level={1} type="display-1" justify="center" textWrap="balance">
-                Brushing at school, as normal as handwashing.
+                <LitText text="Brushing at school, as normal as handwashing." />
               </Heading>
               <Text type="large" weight="normal" color="secondary" justify="center" textWrap="pretty">
                 Green County Smiles brings free, twenty minute brushing lessons to young students across Green County, Wisconsin.
@@ -87,6 +88,8 @@ export default function Smiles() {
           <Photo name="toothbrush-cups-classroom-sink" alt="Six children's toothbrushes in white and teal cups on a classroom sink counter" ratio={16 / 9} priority />
         </VStack>
       </Band>
+
+      <ScrollBanner phrases={["Twenty minutes a classroom", "A free brush kit for every child", "Fridays in February", "Kindergarten to second grade"]} />
 
       <Band muted>
         <Reveal>

@@ -8,7 +8,7 @@ import { HStack, VStack } from "@astryxdesign/core/Layout";
 import { Link } from "@astryxdesign/core/Link";
 import { Text } from "@astryxdesign/core/Text";
 import { CONTACT_EMAIL, FORM_ENDPOINT } from "../config";
-import { Eyebrow } from "./ui";
+import { Eyebrow, LitText } from "./ui";
 
 // Shared form logic for the volunteer and school forms, on Astryx's controlled inputs
 // (the contact-form template's pattern: state per field, errors shown through each field's status prop).
@@ -159,7 +159,7 @@ export function PageIntro({ eyebrow, title, lead, actions }: { eyebrow: string; 
       <VStack gap={3} hAlign="center" maxWidth={720}>
         <Eyebrow>{eyebrow}</Eyebrow>
         <Heading level={1} type="display-1" justify="center" textWrap="balance">
-          {title}
+          <LitText text={title} />
         </Heading>
         <Text type="large" weight="normal" color="secondary" justify="center" textWrap="pretty">
           {lead}

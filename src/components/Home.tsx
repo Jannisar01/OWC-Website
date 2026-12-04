@@ -6,10 +6,12 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { HStack, VStack } from "@astryxdesign/core/Layout";
 import { Link } from "@astryxdesign/core/Link";
 import { Text } from "@astryxdesign/core/Text";
-import { MAP_ORDER, SCHOOLS } from "../config";
-import { CountyMap, VisitTimeline } from "./diagrams";
-import HeroMotion from "./HeroMotion";
-import { Band, DraftTag, Eyebrow, Reveal, TaglineReveal } from "./ui";
+import { VisitTimeline } from "./diagrams";
+import ScrollBanner from "./ScrollBanner";
+import CountyMap from "./CountyMap";
+import SmilesHighlight from "./SmilesHighlight";
+import WhyItMatters from "./WhyItMatters";
+import { Band, DraftTag, Eyebrow, LitText, Reveal, TaglineReveal } from "./ui";
 
 // Layout follows the OpenWorks page the client pointed to: centered hero over one wide image,
 // "reach every community" with a numbered map, then one block per audience (do / get / who),
@@ -58,72 +60,73 @@ function Checklist({ title, items }: { title: string; items: string[] }) {
 export default function Home() {
   return (
     <>
+      {/* Hero: two halves, the words and actions on the left so the main action sits high on the
+          screen, Dr. Alison large on the right. On phones the words come first. */}
+      <VStack className="hero-band">
+      <Band width={1200}>
+        <Grid columns={{ minWidth: 340, max: 2 }} gap={8} align="center" minHeight="calc(100dvh - 8rem)">
+          <VStack gap={5} hAlign="start">
+            <Heading level={1} type="display-1" textWrap="balance" className="hero-title">
+              Oral Wellness Clinic
+            </Heading>
+            <VStack maxWidth={460}>
+              <Text type="large" weight="normal" color="secondary" textWrap="pretty">
+                Helping Green County kids and families build healthy smiles, through school programs, volunteers and simple everyday habits.
+              </Text>
+            </VStack>
+            <HStack gap={5} vAlign="center" wrap="wrap">
+              <Button label="Request a session" variant="primary" size="lg" href="/schools" />
+              <Link href="/volunteer" isStandalone>
+                Or sign up to volunteer
+              </Link>
+            </HStack>
+          </VStack>
+          {/* Transparent background, so she sits on any page colour, in front of the ribbon. */}
+          <picture className="hero-art">
+            <img
+              src="/img/alison-cape-900.webp"
+              srcSet="/img/alison-cape-500.webp 500w, /img/alison-cape-900.webp 900w"
+              sizes="(min-width: 900px) 520px, 80vw"
+              width={900}
+              height={1350}
+              alt="Cartoon of Dr. Alison seen from behind, in a white coat, purple scrubs and a purple cape with a tooth logo, hands on her hips"
+              fetchPriority="high"
+            />
+          </picture>
+        </Grid>
+      </Band>
+      {/* The ribbon comes in from the right, behind Dr. Alison, and falls away to the left below the hero (see .hero-band in index.css). */}
+      <ScrollBanner hero phrases={["Healthy smiles start at school", "Brush twice a day", "Spit, don't rinse", "Free for every classroom"]} />
+      </VStack>
+
+      <WhyItMatters />
+
+      <SmilesHighlight />
+
+      {/* Where we visit: headline on top, the real county map in the middle, subtitle and actions under it. */}
       <Band>
-        <VStack gap={10}>
-          <VStack gap={6} hAlign="center">
+        <Reveal>
+          <VStack gap={8} hAlign="center">
             <VStack gap={3} hAlign="center" maxWidth={720}>
-              <Eyebrow>Green County Smiles</Eyebrow>
-              <Heading level={1} type="display-1" justify="center" textWrap="balance">
-                Free brushing lessons that come to your school
+              <Eyebrow>Where we visit</Eyebrow>
+              <Heading level={2} type="display-2" justify="center" textWrap="balance">
+                <LitText text="Help us reach every classroom in Green County" />
               </Heading>
+            </VStack>
+            <CountyMap />
+            <VStack gap={2} hAlign="center" maxWidth={640}>
               <Text type="large" weight="normal" color="secondary" justify="center" textWrap="pretty">
-                We bring short, hands on brushing lessons to young students across Green County, Wisconsin, and a brush kit for every child.
+                In 2022, Green County had one dentist taking Medicaid. So we take the basics to school, where every child can learn them.
+              </Text>
+              <Text type="supporting" justify="center">
+                Source: Wisconsin Department of Health Services, 2022.
               </Text>
             </VStack>
             <HStack gap={3} wrap="wrap" hAlign="center">
-              <Button label="Register your school" variant="primary" size="lg" href="/schools" />
-              <Button label="Join the volunteers" size="lg" href="/volunteer" />
+              <Button label="Register your class" variant="primary" size="lg" href="/schools" />
+              <Button label="Sign up to volunteer" size="lg" href="/volunteer" />
             </HStack>
           </VStack>
-          <HeroMotion />
-        </VStack>
-      </Band>
-
-      <Band>
-        <Reveal>
-          <Grid columns={{ minWidth: 300, max: 2 }} gap={10} align="start">
-            <VStack gap={4}>
-              <Heading level={2} type="display-2" textWrap="balance">
-                Help us reach every classroom in Green County
-              </Heading>
-              <Text type="large" weight="normal" color="secondary">
-                In 2022, Green County had one dentist taking Medicaid. So we take the basics to school, where every child can learn them.
-              </Text>
-              <Text type="supporting">Source: Wisconsin Department of Health Services, 2022.</Text>
-              <HStack>
-                <Link href="/volunteer" isStandalone>
-                  Volunteer near you
-                </Link>
-              </HStack>
-            </VStack>
-            <Card variant="muted">
-              <VStack gap={6}>
-                <CountyMap />
-                <Grid columns={{ minWidth: 140, max: 2 }} gap={6}>
-                  <VStack gap={2}>
-                    <Eyebrow>Monroe</Eyebrow>
-                    <HStack gap={3}>
-                      <Text type="supporting" hasTabularNumbers>
-                        1
-                      </Text>
-                      <Text>{SCHOOLS.Monroe.join(", ")}</Text>
-                    </HStack>
-                  </VStack>
-                  <VStack gap={2}>
-                    <Eyebrow>Green County</Eyebrow>
-                    {SCHOOLS.County.map((s) => (
-                      <HStack key={s} gap={3}>
-                        <Text type="supporting" hasTabularNumbers>
-                          {MAP_ORDER.indexOf(s) + 1}
-                        </Text>
-                        <Text>{s}</Text>
-                      </HStack>
-                    ))}
-                  </VStack>
-                </Grid>
-              </VStack>
-            </Card>
-          </Grid>
         </Reveal>
       </Band>
 
@@ -134,7 +137,7 @@ export default function Home() {
               <VStack gap={3}>
                 <Eyebrow>{a.eyebrow}</Eyebrow>
                 <Heading level={2} type="display-2" textWrap="balance">
-                  {a.title}
+                  <LitText text={a.title} />
                 </Heading>
                 <Text type="large" weight="normal" color="secondary">
                   {a.lead}
@@ -165,7 +168,7 @@ export default function Home() {
           <VStack gap={3} maxWidth={680}>
             <Eyebrow>Inside a visit</Eyebrow>
             <Heading level={2} type="display-2">
-              Twenty minutes, start to finish
+              <LitText text="Twenty minutes, start to finish" />
             </Heading>
           </VStack>
           <Card variant="muted">

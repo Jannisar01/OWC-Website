@@ -23,7 +23,7 @@ export default function Footer() {
           </Link>
         </VStack>
         <VStack as="nav" aria-label="Footer" gap={2}>
-          {[...nav, { label: "Volunteer", href: "/volunteer" }, { label: "Privacy and terms", href: "/privacy" }].map((l) => (
+          {[...nav, { label: "Volunteer", href: "/volunteer" }, { label: "Contact", href: "/contact" }, { label: "Privacy and terms", href: "/privacy" }].map((l) => (
             <Link key={l.href} href={l.href} type="supporting" color="secondary">
               {l.label}
             </Link>

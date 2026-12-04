@@ -13,6 +13,7 @@ import { CONTACT_EMAIL, FRIDAYS, MASCOT_NAME, SCHOOLS } from "../config";
 import { FormSection, FormShell, PageIntro, useForm } from "./form";
 import { AudienceBlock } from "./Schools";
 import { Band, Photo, Reveal } from "./ui";
+import ScrollBanner from "./ScrollBanner";
 
 // Astryx contact-form template, filled with the Green County Smiles volunteer registration form, v4 (from the notebook).
 
@@ -49,6 +50,8 @@ export default function Volunteer() {
           <Photo name="toothbrush-cups-classroom-sink" alt="Six children's toothbrushes in white and teal cups on a classroom sink counter" ratio={16 / 9} priority />
         </VStack>
       </Band>
+
+      <ScrollBanner phrases={["No dental training needed", "One Friday in February", "We bring the supplies", "Older students welcome as mentors"]} />
 
       <Band muted>
         <Reveal>

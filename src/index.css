@@ -39,24 +39,27 @@
   text-transform: uppercase;
 }
 
-/* Tagline reveal: each word goes from muted to full as it crosses the trigger line. */
-.tagline span[data-on] {
-  opacity: 0.3;
+/* Scroll words (ScrollWords in ui.tsx): each word goes from faint to full as it crosses the trigger line,
+   flashing the accent purple on the way in, like ink arriving. */
+.lit > span[data-on] {
+  opacity: 0.2;
   transition: opacity 500ms var(--ease-out);
 }
-.tagline span[data-on="true"] {
+.lit > span[data-on="true"] {
   opacity: 1;
+  animation: word-ink 900ms var(--ease-out);
 }
+@keyframes word-ink { from { color: var(--color-accent); } }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal > * { transform: none; transition-delay: 0ms; }
-  .tagline span[data-on] { opacity: 1; transition: none; }
+  .lit > span[data-on] { opacity: 1; transition: none; animation: none; }
 }
 
 /* Print: drop the site chrome and animation states so a school can print the program page cleanly. */
 @media print {
   header, nav, [aria-label="Site footer"], button { display: none !important; }
-  .reveal > *, .tagline span[data-on] { opacity: 1 !important; transform: none !important; }
+  .reveal > *, .lit > span[data-on] { opacity: 1 !important; transform: none !important; }
 }
 
 /* Teaching diagrams (src/components/diagrams.tsx) are drawn at phone size; cap them so labels
@@ -85,14 +88,146 @@ svg[role="img"][aria-labelledby] {
   letter-spacing: -0.02em;
 }
 
-/* Hero slideshow (HeroMotion.tsx): stacked photos crossfade, the visible one pushes in slowly. */
-.hero-motion { position: relative; width: 100%; height: 100%; overflow: hidden; }
-.hero-motion picture { position: absolute; inset: 0; opacity: 0; transition: opacity 1000ms var(--ease-out); }
-.hero-motion picture[data-on="true"] { opacity: 1; }
-.hero-motion img { width: 100%; height: 100%; object-fit: cover; }
-.hero-motion picture[data-on="true"] img { animation: hero-push 5200ms var(--ease-out) both; }
-@keyframes hero-push { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* Homepage hero: words on the left, Dr. Alison large on the right, in front of the ribbon. */
+.hero-art { position: relative; z-index: 1; justify-self: center; }
+.hero-art img { display: block; width: auto; max-width: min(560px, 88vw); height: auto; max-height: min(78vh, 760px); }
+.hero-title { font-size: clamp(3.4rem, 7.2vw, 6.75rem) !important; line-height: 0.95 !important; letter-spacing: -0.01em !important; }
+
+/* Header: full width, no solid fill, frosted glass over the page, hairline divider underneath. */
+.astryx-app-shell-header {
+  background: light-dark(rgb(255 255 255 / 0.55), rgb(18 18 18 / 0.5)) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  z-index: 10;
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1));
+}
+@media (prefers-reduced-transparency: reduce) {
+  .astryx-app-shell-header { background: light-dark(#fff, #121212) !important; backdrop-filter: none; }
+}
+
+
+
+/* Why it matters (WhyItMatters.tsx), after two26.studio: a thick purple line loops down the page and
+   draws to --p; each step is a big two word title with a badge between the words that the line runs
+   through, and a tilted pill under it. `data-at` sets how far across each step sits. */
+.trail { position: relative; padding-block: 1rem 3rem; }
+.trail-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.trail-svg path { fill: none; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.trail-track { stroke: color-mix(in srgb, var(--color-accent) 20%, transparent); }
+.trail-fill { stroke: var(--color-accent); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); }
+.trail-cap { fill: var(--color-accent); }
+.trail-step { position: relative; z-index: 1; width: fit-content; max-width: 100%; padding-block: 3.5rem; flex-wrap: nowrap !important; }
+.trail-step[data-at="r"] { margin-left: 44%; }
+.trail-step[data-at="l"] { margin-left: 3%; }
+.trail-step[data-at="m"] { margin-left: 26%; }
+.trail-step[data-at="r2"] { margin-left: 40%; }
+.trail-step[data-at="l2"] { margin-left: 8%; }
+.trail-word {
+  font-family: "Fredoka", "Geist Variable", sans-serif !important; font-weight: 600 !important; text-transform: uppercase;
+  font-size: clamp(1.55rem, 5vw, 4.25rem) !important; line-height: 1 !important; letter-spacing: 0 !important;
+  color: var(--color-accent) !important; white-space: nowrap;
+}
+.trail-badge { flex: none; width: 1.15em; height: 1.15em; font-size: clamp(1.55rem, 5vw, 4.25rem); margin-top: -0.06em; transform: rotate(-8deg); transition: transform 300ms var(--ease-out); }
+.trail-step:hover .trail-badge { transform: rotate(6deg) scale(1.1); }
+.trail-badge-bg { fill: #e7d8f3; stroke: var(--color-accent); stroke-width: 2.5; }
+.trail-pill {
+  border: 1.5px solid var(--color-accent); border-radius: 1.75rem; padding: 0.8rem 1.3rem;
+  background: var(--color-background, Canvas); transform: rotate(-3deg); transform-origin: left center; transition: transform 300ms var(--ease-out);
+}
+.trail-step:hover .trail-pill { transform: rotate(0deg); }
+@media (max-width: 640px) {
+  .trail-step { padding-block: 2.5rem; }
+  .trail-step[data-at] { margin-left: 0; }
+  .trail-step[data-at="r"], .trail-step[data-at="r2"] { margin-left: 8%; }
+  .trail-step[data-at="m"] { margin-left: 4%; }
+  .trail-word, .trail-badge { font-size: 6.4vw !important; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero-motion picture { transition: none; }
-  .hero-motion picture[data-on="true"] img { animation: none; }
+  .trail-fill { stroke-dashoffset: 0; }
+  .trail-badge, .trail-pill { transition: none; }
+}
+
+/* Scroll banner (ScrollBanner.tsx): a purple ribbon in the hero. On phones the svg crops its sides
+   (preserveAspectRatio slice) so the lettering stays large. */
+.scroll-banner { overflow: hidden; }
+.scroll-banner svg { display: block; width: 100%; height: clamp(11rem, 24vw, 22rem); }
+.scroll-banner-band { fill: none; stroke: var(--color-accent); stroke-width: 104; }
+.scroll-banner-text { fill: #fff; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 56px; letter-spacing: 0.01em; text-transform: uppercase; }
+
+/* The curvy scroll line (ScrollLine in ui.tsx): a faint track, a blue stroke drawn to --p, a dot per item.
+   The dot sits at 24px across and 41px down each item, where the curve passes through. */
+.scroll-line { position: relative; padding-left: 3.5rem; }
+.scroll-line-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.scroll-line-svg path { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.scroll-line-track { stroke: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.12)); }
+.scroll-line-fill { stroke: var(--color-accent); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); }
+.scroll-line > :not(svg) { position: relative; padding-block: 2.25rem; }
+/* Staggered indents so the steps wander left and right with the curve instead of one straight column. */
+.scroll-line > :nth-child(3n + 3) { margin-left: clamp(1rem, 14vw, 13rem); }
+.scroll-line > :nth-child(3n + 4) { margin-left: clamp(0.5rem, 6vw, 5rem); }
+.scroll-line > :not(svg)::before {
+  content: ""; position: absolute; z-index: 1; left: calc(24px - 7px - 3.5rem); top: calc(41px - 7px);
+  width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box;
+  border: 2px solid var(--color-accent); background: var(--color-background, Canvas);
+  transition: background-color 300ms var(--ease-out), transform 300ms var(--ease-out);
+}
+.scroll-line > [data-passed="true"]::before { background: var(--color-accent); transform: scale(1.25); }
+
+/* Bubble font for big friendly titles (hero, Smiles highlight). */
+.hero-title, .bubble-title { font-family: "Fredoka", "Geist Variable", sans-serif !important; font-weight: 600 !important; letter-spacing: -0.01em !important; }
+
+/* White buttons on the purple: wrap a Button in .btn-white. */
+.btn-white :is(a, button) { background: #fff !important; color: #2a1440 !important; border-color: #fff !important; }
+.btn-white :is(a, button) * { color: #2a1440 !important; }
+
+/* Flat SVG art (Illustrations.tsx). */
+.art-tooth { width: 100%; max-width: 30rem; height: auto; justify-self: center; animation: art-bob 6s ease-in-out infinite; }
+@keyframes art-bob { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .art-tooth { animation: none; } }
+
+/* Homepage: the ribbon rises up into the bottom of the hero and runs behind the hero text. */
+.hero-band { position: relative; }
+.hero-band > :first-child { position: relative; z-index: 1; }
+.hero-band > .scroll-banner { margin-top: -5.5rem; }
+/* The hero ribbon is pulled up into the hero and runs in front of it, across Dr. Alison's legs.
+   The svg is never shorter than its viewBox ratio (680/1440), so slice only trims the sides and the
+   ribbon's ends are never cut flat; overflow-y stays visible for the same reason. */
+.hero-band > .scroll-banner-hero { position: relative; z-index: 2; pointer-events: none; overflow: clip visible; margin-top: clamp(-28rem, -30vw, -8rem); }
+.scroll-banner-hero svg { height: max(12rem, 47.3vw); overflow: visible; }
+
+/* "What we offer" on the accent purple, all text white. */
+.band-accent { background: var(--color-accent) !important; }
+.band-accent, .band-accent :where(h1, h2, h3, p, span, a, .mono-label) { color: #fff !important; }
+
+/* 3D county map (CountyMap.tsx): the tile's sides sit under the canvas and show through where the
+   canvas is page colour; multiply on white and screen on black make that colour see-through. */
+.county-map { position: relative; width: 100%; max-width: 64rem; aspect-ratio: 16 / 10; }
+.county-map-sides, .county-map-canvas { position: absolute !important; inset: 0; width: 100%; height: 100%; }
+.county-map-sides { pointer-events: none; overflow: visible; }
+.county-map .maplibregl-canvas { mix-blend-mode: screen; }
+html[data-theme="light"] .county-map .maplibregl-canvas { mix-blend-mode: multiply; }
+.map-pin { display: grid; justify-items: center; gap: 4px; pointer-events: none; }
+.map-pin-label {
+  order: -1; padding: 2px 9px; border-radius: 999px; font: 600 12px/1.5 "Geist Variable", sans-serif; white-space: nowrap;
+  background: light-dark(#fff, #1c2024); color: light-dark(#04121a, #e8eef2); box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+.map-pin-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 3px light-dark(#fff, #15181c); }
+
+/* Hover life: teeth and children pop when pointed at; photos zoom gently inside their frame. */
+.photo-hover img, .hero-art img { transition: transform 700ms var(--ease-out); }
+.photo-hover:hover img { transform: scale(1.05); }
+.hero-art:hover img { transform: scale(1.02); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-line-fill { stroke-dashoffset: 0; }
+  .photo-hover:hover img, .hero-art:hover img { transform: none; }
+}
+
+/* Phones: a squarer map so the tile is larger, and smaller town labels so they don't pile up. */
+@media (max-width: 640px) {
+  .hero-band > .scroll-banner { margin-top: -1.5rem; }
+  .hero-band > .scroll-banner-hero { margin-top: -6rem; }
+  .hero-art img { max-height: 52vh; }
+  .county-map { aspect-ratio: 4 / 5; }
+  .map-pin-label { font-size: 10px; padding: 1px 6px; }
 }

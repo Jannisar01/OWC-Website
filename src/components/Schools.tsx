@@ -15,7 +15,8 @@ import { Check } from "@phosphor-icons/react";
 import { CONTACT_EMAIL, FRIDAYS } from "../config";
 import { FormSection, FormShell, PageIntro, useForm, type Form } from "./form";
 import { VisitTimeline } from "./diagrams";
-import { Band, Eyebrow, Reveal } from "./ui";
+import { Band, Eyebrow, LitText, Reveal } from "./ui";
+import ScrollBanner from "./ScrollBanner";
 
 // Astryx contact-form template, filled with the Green County Smiles 2027 school intake form, v4 (from the notebook).
 
@@ -39,7 +40,7 @@ export function AudienceBlock(a: { eyebrow: string; title: string; lead: string;
       <VStack gap={3}>
         <Eyebrow>{a.eyebrow}</Eyebrow>
         <Heading level={2} type="display-2" textWrap="balance">
-          {a.title}
+          <LitText text={a.title} />
         </Heading>
         <Text type="large" weight="normal" color="secondary">
           {a.lead}
@@ -104,6 +105,8 @@ export default function Schools() {
           }
         />
       </Band>
+
+      <ScrollBanner phrases={["No cost", "No teacher prep", "Four volunteers at your sinks", "Spanish materials on request"]} />
 
       <Band muted>
         <Reveal>

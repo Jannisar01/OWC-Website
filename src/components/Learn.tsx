@@ -11,7 +11,8 @@ import { Text } from "@astryxdesign/core/Text";
 import { Bug, Clock, Gauge, Path } from "@phosphor-icons/react";
 import { MouthQuarters, SugarChain, ToothpasteAmount } from "./diagrams";
 import { PageIntro } from "./form";
-import { Band, DraftTag, Reveal } from "./ui";
+import { Band, DraftTag, LitText, Reveal, ScrollLine } from "./ui";
+import ScrollBanner from "./ScrollBanner";
 
 export { DraftTag };
 
@@ -146,23 +147,27 @@ export default function Learn() {
           }
         />
       </Band>
-      <Band muted>
-        <Reveal gap={4}>
-          <Grid columns={{ minWidth: 280, max: 2 }} gap={4}>
-            {topics.map((t) => (
-              <Card key={t.title}>
-                <VStack gap={3}>
-                  <HStack gap={3} hAlign="between" vAlign="center" wrap="wrap">
-                    <Icon icon={t.icon} size="lg" color="accent" />
-                    <DraftTag />
-                  </HStack>
-                  <Heading level={2}>{t.title}</Heading>
-                  <Text color="secondary">{t.body}</Text>
-                </VStack>
-              </Card>
-            ))}
-          </Grid>
-        </Reveal>
+
+      <ScrollBanner phrases={topics.map((t) => t.title)} />
+
+      {/* The four habits as a path: a line draws down beside them as you read. */}
+      <Band width={760}>
+        <ScrollLine>
+          {topics.map((t) => (
+            <Reveal key={t.title} gap={0}>
+              <VStack gap={3}>
+                <HStack gap={3} hAlign="between" vAlign="center" wrap="wrap">
+                  <Icon icon={t.icon} size="lg" color="accent" />
+                  <DraftTag />
+                </HStack>
+                <Heading level={2}>
+                  <LitText text={t.title} />
+                </Heading>
+                <Text color="secondary">{t.body}</Text>
+              </VStack>
+            </Reveal>
+          ))}
+        </ScrollLine>
       </Band>
       <Band>
         <Reveal gap={4}>
