@@ -68,9 +68,12 @@ function clay(style: StyleSpecification, mode: Mode): StyleSpecification {
     sources: {
       ...style.sources,
       shade: { type: "raster-dem", tiles: [TERRAIN], encoding: "terrarium", tileSize: 256, maxzoom: 12 },
+      dem: { type: "raster-dem", tiles: [TERRAIN], encoding: "terrarium", tileSize: 256, maxzoom: 12 },
       county: { type: "geojson", data: "/map/green-county.geojson" },
       mask: { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[-179, -80], [179, -80], [179, 80], [-179, 80], [-179, -80]], [...TILE].reverse()] } } },
     },
+    // Real elevation, raised so the gentle Driftless hills read at this zoom.
+    terrain: { source: "dem", exaggeration: 4 },
     layers: [
       ...layers,
       { id: "hills", type: "hillshade", source: "shade", paint: { "hillshade-shadow-color": c.shade, "hillshade-highlight-color": c.land, "hillshade-exaggeration": 0.6 } },
